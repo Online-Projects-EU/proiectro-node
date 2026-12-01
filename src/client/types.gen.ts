@@ -3348,6 +3348,26 @@ export type TenantOrg = {
     tags?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * City
+     */
+    city?: string | null;
+    /**
+     * Projects Count
+     */
+    projects_count?: number;
+    /**
+     * Proposals Count
+     */
+    proposals_count?: number;
+    /**
+     * Contacts Count
+     */
+    contacts_count?: number;
+    /**
+     * Is Partner
+     */
+    is_partner?: boolean;
 };
 
 /**

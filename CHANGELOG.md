@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0
+
+1041 operations across 45 namespaces.
+
+### Changes
+
+- `tenant_orgs` says more about each organization: `city`, `projects_count`, `proposals_count`,
+  `contacts_count` (its active contacts) and `is_partner` (true while a partnership with it is active).
+
 ## 0.8.0
 
 1041 operations across 45 namespaces.
