@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.10.0
+
+1047 operations across 45 namespaces.
+
+### Added
+
+- Leads analytics: `analytics_leads_kpis`, `analytics_leads_discipline`, `analytics_leads_effort`,
+  `analytics_leads_speed` and `analytics_leads_yield`.
+- One person's lead figures: `my_leads` for the caller, `lead_person` for a member of the team.
+- `release_lead` gives up a lead you own, so that someone else can claim it.
+- KPI answers that judge by a threshold list the ones they used in `terms`, and most summaries repeat
+  them (for example `staleDays`, `expiringDays`, `dueDays`). Nine summaries carry a `status`: `clear`,
+  `attention` or `problem`.
+- Leads carry `claimed_at`, `first_list_id` and `first_list_name`; lead imports take `assign_to_me`.
+
+### Changed
+
+- A KPI threshold you leave out is now the one the workspace set for itself, where it set one. This
+  includes `stuck_days_gte`, `threshold_count`, `days_to_deadline_lte`, `max_completion_pct`,
+  `min_ticket_count` and `overloaded_threshold`, which had fixed defaults.
+- `kpi_stale_proposals` counts the days without sales activity, not the days in a stage. It takes
+  `stale_days` (was `days_since_update_gte`) and a new `min_value`; its summary reports
+  `oldestDaysWithoutActivity` (was `oldestDaysInStage`) and each proposal `daysWithoutActivity` (was
+  `daysInStage`), with its contact and last activity.
+- `kpi_expiring_proposals` and `kpi_revenue_at_risk` take `expiring_days` (was `days_until_expiry_lte`).
+- `kpi_won_without_project_start` takes `idle_days` (was `days_since_won_gte`).
+- Decimal amounts in responses are typed as strings only, which is how they arrive.
+
+### Removed
+
+- `analytics_sales_leads`: use the leads analytics above.
+- `kpi_proposals_without_activity`: use `kpi_stale_proposals`.
+
 ## 0.9.0
 
 1041 operations across 45 namespaces.

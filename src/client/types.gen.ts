@@ -1194,7 +1194,7 @@ export type DayLoadDataSchema = {
     /**
      * Percentage
      */
-    percentage?: number | string | null;
+    percentage?: string | null;
 };
 
 /**
@@ -1271,7 +1271,7 @@ export type MemberLoadDetailSchema = {
     /**
      * Utilization Percentage
      */
-    utilization_percentage: number | string;
+    utilization_percentage: string;
 };
 
 /**
@@ -1309,7 +1309,7 @@ export type TeamMemberSummarySchema = {
     /**
      * Load Percentage
      */
-    load_percentage: number | string;
+    load_percentage: string;
 };
 
 /**
@@ -1999,7 +1999,7 @@ export type TaggedEntityStats = {
     /**
      * Percentage
      */
-    percentage: number | string;
+    percentage: string;
 };
 
 /**
@@ -2281,7 +2281,7 @@ export type LabeledEntityStats = {
     /**
      * Percentage
      */
-    percentage: number | string;
+    percentage: string;
 };
 
 /**
@@ -2325,7 +2325,7 @@ export type LabelValueStats = {
     /**
      * Percentage
      */
-    percentage: number | string;
+    percentage: string;
 };
 
 /**
@@ -4493,7 +4493,7 @@ export type TemplateNode = {
     /**
      * Estimated Work Hours
      */
-    estimated_work_hours?: number | string | null;
+    estimated_work_hours?: string | null;
     /**
      * Estimated Duration Days
      */
@@ -5038,6 +5038,18 @@ export type OutputLead = {
      */
     lead_list_name?: string | null;
     /**
+     * Claimed At
+     */
+    claimed_at?: string | null;
+    /**
+     * First List Id
+     */
+    first_list_id?: string | null;
+    /**
+     * First List Name
+     */
+    first_list_name?: string | null;
+    /**
      * Next Action At
      */
     next_action_at?: string | null;
@@ -5176,6 +5188,22 @@ export type OutputLeadTeamRollup = {
      * Rows
      */
     rows: Array<OutputLeadTeamRollupRow>;
+    /**
+     * Conversion Window Days
+     */
+    conversion_window_days?: number;
+    /**
+     * Stale Days
+     */
+    stale_days: number;
+    /**
+     * Nurtured Waiting
+     */
+    nurtured_waiting?: number;
+    /**
+     * Newly Held
+     */
+    newly_held?: number;
 };
 
 /**
@@ -5212,6 +5240,10 @@ export type OutputLeadTeamRollupRow = {
      * Scheduled Count
      */
     scheduled_count?: number;
+    /**
+     * Stale Count
+     */
+    stale_count?: number;
     /**
      * Converted 30D Count
      */
@@ -5942,6 +5974,22 @@ export type ClaimLead = {
 };
 
 /**
+ * ReleaseLead
+ */
+export type ReleaseLead = {
+    /**
+     * Lead List
+     *
+     * The shared list the lead moves to. Left out, the lead stays where it is, or returns to the first list it was in when it sits in a list somebody owns.
+     */
+    lead_list?: string | null;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
  * OutputLeadImportPreview
  *
  * Preview-state of CSV import, shown before the rep clicks Confirm.
@@ -5983,6 +6031,10 @@ export type OutputLeadImportPreview = {
      * Default Next Action
      */
     default_next_action?: string;
+    /**
+     * Assign To Me
+     */
+    assign_to_me?: boolean;
 };
 
 /**
@@ -6666,7 +6718,7 @@ export type FunnelStageCurrency = {
     /**
      * Value
      */
-    value: number | string;
+    value: string;
     /**
      * Symbol
      */
@@ -6700,15 +6752,15 @@ export type FunnelStageSchema = {
     /**
      * Total Value
      */
-    total_value?: number | string | null;
+    total_value?: string | null;
     /**
      * Average Deal Size
      */
-    average_deal_size?: number | string | null;
+    average_deal_size?: string | null;
     /**
      * Average Days In Stage
      */
-    average_days_in_stage: number | string;
+    average_days_in_stage: string;
     /**
      * Total Value Symbol
      */
@@ -6744,7 +6796,7 @@ export type TenantFunnelOverview = {
     /**
      * Total Pipeline Value
      */
-    total_pipeline_value: number | string;
+    total_pipeline_value: string;
     /**
      * Total Deals
      */
@@ -6752,11 +6804,11 @@ export type TenantFunnelOverview = {
     /**
      * Average Deal Size
      */
-    average_deal_size: number | string;
+    average_deal_size: string;
     /**
      * Average Days Per Stage
      */
-    average_days_per_stage: number | string;
+    average_days_per_stage: string;
     /**
      * Currency Symbol
      */
@@ -6765,13 +6817,13 @@ export type TenantFunnelOverview = {
      * Pipeline By Currency
      */
     pipeline_by_currency?: {
-        [key: string]: number | string;
+        [key: string]: string;
     } | null;
     /**
      * Avg Deal Size By Currency
      */
     avg_deal_size_by_currency?: {
-        [key: string]: number | string;
+        [key: string]: string;
     } | null;
     /**
      * Currency Symbols
@@ -7068,7 +7120,7 @@ export type CatalogProduct = {
     /**
      * Pricing Value
      */
-    pricing_value: number | string;
+    pricing_value: string;
     /**
      * Unit Of Measure
      */
@@ -7132,7 +7184,7 @@ export type FunnelWonProposals = {
     /**
      * Total Value
      */
-    total_value?: number | string | null;
+    total_value?: string | null;
     /**
      * Total Count
      */
@@ -7149,7 +7201,7 @@ export type FunnelWonProposals = {
      * Currency Breakdown
      */
     currency_breakdown?: {
-        [key: string]: number | string;
+        [key: string]: string;
     } | null;
     /**
      * Stage Type
@@ -7184,19 +7236,19 @@ export type ProposalDetail = {
     /**
      * Internal Costs
      */
-    internal_costs: number | string;
+    internal_costs: string;
     /**
      * External Value
      */
-    external_value: number | string;
+    external_value: string;
     /**
      * Margin
      */
-    margin: number | string;
+    margin: string;
     /**
      * Margin Percent
      */
-    margin_percent: number | string;
+    margin_percent: string;
     /**
      * Currency
      */
@@ -7266,7 +7318,7 @@ export type FunnelLostProposals = {
     /**
      * Total Value
      */
-    total_value?: number | string | null;
+    total_value?: string | null;
     /**
      * Total Count
      */
@@ -7283,7 +7335,7 @@ export type FunnelLostProposals = {
      * Currency Breakdown
      */
     currency_breakdown?: {
-        [key: string]: number | string;
+        [key: string]: string;
     } | null;
     /**
      * Stage Type
@@ -7352,7 +7404,7 @@ export type TopSellingProduct = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Currency Symbol
      */
@@ -7376,11 +7428,11 @@ export type DashboardMetric = {
     /**
      * Value
      */
-    value: number | string;
+    value: string;
     /**
      * Change Percent
      */
-    change_percent?: number | string | null;
+    change_percent?: string | null;
     /**
      * Trend
      */
@@ -7451,7 +7503,7 @@ export type OutputProductDetails = {
     /**
      * Pricing Value
      */
-    pricing_value: number | string;
+    pricing_value: string;
     /**
      * Currency
      */
@@ -7487,11 +7539,11 @@ export type OutputProductDetails = {
     /**
      * Won Proposals Percent
      */
-    won_proposals_percent: number | string;
+    won_proposals_percent: string;
     /**
      * Lost Proposals Percent
      */
-    lost_proposals_percent: number | string;
+    lost_proposals_percent: string;
     /**
      * Sales Time Series
      */
@@ -7610,7 +7662,7 @@ export type OutputTargetBand = {
     /**
      * Threshold Percent
      */
-    threshold_percent: number | string;
+    threshold_percent: string;
     /**
      * Sequence No
      */
@@ -7704,7 +7756,7 @@ export type OutputSalesTarget = {
     /**
      * Amount
      */
-    amount: number | string;
+    amount: string;
     /**
      * Currency
      */
@@ -7720,11 +7772,11 @@ export type OutputSalesTarget = {
     /**
      * Months
      */
-    months?: number | string | null;
+    months?: string | null;
     /**
      * Per Month
      */
-    per_month?: number | string | null;
+    per_month?: string | null;
     /**
      * Status
      */
@@ -8058,11 +8110,11 @@ export type OrgProposalDetails = {
     /**
      * Internal Costs
      */
-    internal_costs: number | string;
+    internal_costs: string;
     /**
      * External Value
      */
-    external_value: number | string;
+    external_value: string;
     /**
      * Currency
      */
@@ -8082,19 +8134,19 @@ export type OrgProposalDetails = {
     /**
      * Pricing Adjustment Percent
      */
-    pricing_adjustment_percent?: number | string | null;
+    pricing_adjustment_percent?: string | null;
     /**
      * Pricing Adjustment Amount
      */
-    pricing_adjustment_amount?: number | string | null;
+    pricing_adjustment_amount?: string | null;
     /**
      * Target Margin Percent
      */
-    target_margin_percent?: number | string | null;
+    target_margin_percent?: string | null;
     /**
      * Minimum Margin Percent
      */
-    minimum_margin_percent?: number | string | null;
+    minimum_margin_percent?: string | null;
     /**
      * Customer Id
      */
@@ -8382,11 +8434,11 @@ export type OutputProposalList = {
     /**
      * Total Internal Cost
      */
-    total_internal_cost: number | string;
+    total_internal_cost: string;
     /**
      * Total External Value
      */
-    total_external_value: number | string;
+    total_external_value: string;
     /**
      * Currency
      */
@@ -8436,11 +8488,11 @@ export type ProposalListItem = {
     /**
      * Internal Costs
      */
-    internal_costs: number | string;
+    internal_costs: string;
     /**
      * External Value
      */
-    external_value: number | string;
+    external_value: string;
     /**
      * Currency
      */
@@ -8502,7 +8554,7 @@ export type MyPipelineMoney = {
     /**
      * Value
      */
-    value: number | string;
+    value: string;
 };
 
 /**
@@ -8810,7 +8862,7 @@ export type ProposalProduct = {
     /**
      * Pricing Value
      */
-    pricing_value: number | string;
+    pricing_value: string;
     /**
      * Pricing Currency
      */
@@ -8834,7 +8886,7 @@ export type ProposalProduct = {
     /**
      * Total Price
      */
-    total_price: number | string;
+    total_price: string;
     /**
      * Is Active
      */
@@ -8878,11 +8930,11 @@ export type ProposalProduct = {
     /**
      * Cost Percentage
      */
-    cost_percentage?: number | string | null;
+    cost_percentage?: string | null;
     /**
      * Original Value
      */
-    original_value: number | string;
+    original_value: string;
     /**
      * Original Currency
      */
@@ -8894,11 +8946,11 @@ export type ProposalProduct = {
     /**
      * Exchange Rate
      */
-    exchange_rate?: number | string | null;
+    exchange_rate?: string | null;
     /**
      * Cost Value
      */
-    cost_value?: number | string | null;
+    cost_value?: string | null;
     /**
      * Cost Currency
      */
@@ -8906,19 +8958,19 @@ export type ProposalProduct = {
     /**
      * Proposal Cost
      */
-    proposal_cost?: number | string | null;
+    proposal_cost?: string | null;
     /**
      * Margin Percent
      */
-    margin_percent?: number | string | null;
+    margin_percent?: string | null;
     /**
      * Total Margin
      */
-    total_margin?: number | string | null;
+    total_margin?: string | null;
     /**
      * Total Cost
      */
-    total_cost?: number | string | null;
+    total_cost?: string | null;
     current_status: ProductStatusDetail;
     /**
      * Lifecycle Statuses
@@ -8933,27 +8985,27 @@ export type ProposalProductSummary = {
     /**
      * Total Value
      */
-    total_value: number | string;
+    total_value: string;
     /**
      * Total Cost
      */
-    total_cost: number | string;
+    total_cost: string;
     /**
      * Total Customer Price
      */
-    total_customer_price: number | string;
+    total_customer_price: string;
     /**
      * Total Profit
      */
-    total_profit: number | string;
+    total_profit: string;
     /**
      * Total Margin Amount
      */
-    total_margin_amount: number | string;
+    total_margin_amount: string;
     /**
      * Total Margin Percent
      */
-    total_margin_percent: number | string;
+    total_margin_percent: string;
     /**
      * Total Value Symbol
      */
@@ -8977,11 +9029,11 @@ export type ProposalProductSummary = {
     /**
      * Avg Product Value
      */
-    avg_product_value: number | string;
+    avg_product_value: string;
     /**
      * Avg Product Cost
      */
-    avg_product_cost?: number | string;
+    avg_product_cost?: string;
     /**
      * Pricing Types Count
      */
@@ -9295,11 +9347,11 @@ export type PaymentScheduleBlockAmount = {
     /**
      * Total
      */
-    total: number | string;
+    total: string;
     /**
      * Paid
      */
-    paid: number | string;
+    paid: string;
 };
 
 /**
@@ -9453,15 +9505,15 @@ export type BlockPaymentsSummary = {
     /**
      * Total Amount
      */
-    total_amount: number | string;
+    total_amount: string;
     /**
      * Paid Amount
      */
-    paid_amount: number | string;
+    paid_amount: string;
     /**
      * Unpaid Amount
      */
-    unpaid_amount: number | string;
+    unpaid_amount: string;
     /**
      * Currency Symbol
      */
@@ -9546,7 +9598,7 @@ export type PaymentDetail = {
     /**
      * Amount
      */
-    amount: number | string;
+    amount: string;
     /**
      * Currency Symbol
      */
@@ -9719,7 +9771,7 @@ export type OutputBillableSource = {
     /**
      * Suggested Amount
      */
-    suggested_amount?: number | string | null;
+    suggested_amount?: string | null;
 };
 
 /**
@@ -10457,7 +10509,7 @@ export type WorkItemNode = {
     /**
      * Estimated Work Hours
      */
-    estimated_work_hours?: number | string | null;
+    estimated_work_hours?: string | null;
     /**
      * Owner Id
      */
@@ -12840,11 +12892,11 @@ export type ProjectProductCostComparisonProductSchema = {
     /**
      * Proposal Cost
      */
-    proposal_cost: number | string;
+    proposal_cost: string;
     /**
      * Project Cost
      */
-    project_cost: number | string;
+    project_cost: string;
     /**
      * Currency Symbol
      */
@@ -12884,15 +12936,15 @@ export type ProjectProductCostComparisonSchema = {
     /**
      * Max Cost
      */
-    max_cost: number | string;
+    max_cost: string;
     /**
      * Total Proposal Cost
      */
-    total_proposal_cost: number | string;
+    total_proposal_cost: string;
     /**
      * Total Project Cost
      */
-    total_project_cost: number | string;
+    total_project_cost: string;
     /**
      * Financial Mode
      */
@@ -12933,7 +12985,7 @@ export type ProductBudgetBreakdownItem = {
     /**
      * Total Cost
      */
-    total_cost: number | string;
+    total_cost: string;
 };
 
 /**
@@ -12949,11 +13001,11 @@ export type ProductCostTypeBreakdown = {
     /**
      * Amount
      */
-    amount: number | string;
+    amount: string;
     /**
      * Percentage
      */
-    percentage: number | string;
+    percentage: string;
 };
 
 /**
@@ -13253,19 +13305,19 @@ export type MonthlyProjection = {
     /**
      * Inflow
      */
-    inflow: number | string;
+    inflow: string;
     /**
      * Outflow
      */
-    outflow: number | string;
+    outflow: string;
     /**
      * Net
      */
-    net: number | string;
+    net: string;
     /**
      * Cumulative
      */
-    cumulative: number | string;
+    cumulative: string;
 };
 
 /**
@@ -13290,15 +13342,15 @@ export type ProjectCashFlowMetrics = {
     /**
      * Total Inflow
      */
-    total_inflow: number | string;
+    total_inflow: string;
     /**
      * Total Outflow
      */
-    total_outflow: number | string;
+    total_outflow: string;
     /**
      * Net Cash Flow
      */
-    net_cash_flow: number | string;
+    net_cash_flow: string;
     /**
      * Monthly Projections
      */
@@ -14136,7 +14188,7 @@ export type ResourceLoadDetailSchema = {
     /**
      * Utilization Percentage
      */
-    utilization_percentage: number | string;
+    utilization_percentage: string;
 };
 
 /**
@@ -14314,7 +14366,7 @@ export type OutputExchangeRate = {
     /**
      * Rate
      */
-    rate: number | string;
+    rate: string;
     /**
      * Valid From
      */
@@ -18047,6 +18099,38 @@ export type KpiOpenTicketsSummary = {
      * Oldesthours
      */
     oldestHours?: string;
+    /**
+     * Status
+     */
+    status?: string;
+};
+
+/**
+ * KPITermUsed
+ *
+ * One number a figure was computed with, and whose number it is.
+ */
+export type KpiTermUsed = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Value
+     */
+    value: number;
+    /**
+     * Unit
+     */
+    unit: string;
+    /**
+     * Source
+     */
+    source: string;
+    /**
+     * Statement
+     */
+    statement: string;
 };
 
 /**
@@ -18060,6 +18144,10 @@ export type OutputKpiOpenTickets = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18090,6 +18178,10 @@ export type KpiOpenExternalTicketsSummary = {
      * Customercount
      */
     customerCount?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18103,6 +18195,10 @@ export type OutputKpiOpenExternalTickets = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18133,6 +18229,14 @@ export type KpiQueueHealthSummary = {
      * Busiestqueuecount
      */
     busiestQueueCount?: string;
+    /**
+     * Queuetickets
+     */
+    queueTickets?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18146,6 +18250,10 @@ export type OutputKpiQueueHealth = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18212,6 +18320,14 @@ export type KpiLeadPipelineHealthSummary = {
      */
     staleCount?: string;
     /**
+     * Nurturedwaitingcount
+     */
+    nurturedWaitingCount?: string;
+    /**
+     * Newlyheldcount
+     */
+    newlyHeldCount?: string;
+    /**
      * Unclaimedcount
      */
     unclaimedCount?: string;
@@ -18219,6 +18335,10 @@ export type KpiLeadPipelineHealthSummary = {
      * Untriagedcount
      */
     untriagedCount?: string;
+    /**
+     * Nonextstepcount
+     */
+    noNextStepCount?: string;
     /**
      * Conversionrate30D
      */
@@ -18231,6 +18351,18 @@ export type KpiLeadPipelineHealthSummary = {
      * Activereps
      */
     activeReps?: string;
+    /**
+     * Staledays
+     */
+    staleDays?: string;
+    /**
+     * Conversionwindowdays
+     */
+    conversionWindowDays?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18244,6 +18376,10 @@ export type OutputKpiLeadPipelineHealth = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18266,6 +18402,10 @@ export type KpiUpcomingPaymentsSummary = {
      * Duethisweek
      */
     dueThisWeek?: string;
+    /**
+     * Upcomingdays
+     */
+    upcomingDays?: string;
     /**
      * Currency
      */
@@ -18291,6 +18431,10 @@ export type OutputKpiUpcomingPayments = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18306,9 +18450,17 @@ export type KpiStaleProposalsSummary = {
      */
     count?: string;
     /**
-     * Oldestdaysinstage
+     * Oldestdayswithoutactivity
      */
-    oldestDaysInStage?: string;
+    oldestDaysWithoutActivity?: string;
+    /**
+     * Staledays
+     */
+    staleDays?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18322,6 +18474,10 @@ export type OutputKpiStaleProposals = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18352,6 +18508,14 @@ export type KpiExpiringProposalsSummary = {
      * Uncoveredcurrencies
      */
     uncoveredCurrencies: string;
+    /**
+     * Expiringdays
+     */
+    expiringDays?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18365,33 +18529,10 @@ export type OutputKpiExpiringProposals = {
     items?: Array<{
         [key: string]: unknown;
     }>;
-};
-
-/**
- * KPIProposalsWithoutActivitySummary
- */
-export type KpiProposalsWithoutActivitySummary = {
     /**
-     * Description
+     * Terms
      */
-    description?: string;
-    /**
-     * Count
-     */
-    count?: string;
-};
-
-/**
- * OutputKPIProposalsWithoutActivity
- */
-export type OutputKpiProposalsWithoutActivity = {
-    summary: KpiProposalsWithoutActivitySummary;
-    /**
-     * Items
-     */
-    items?: Array<{
-        [key: string]: unknown;
-    }>;
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18406,6 +18547,10 @@ export type KpiWonWithoutProjectStartSummary = {
      * Count
      */
     count?: string;
+    /**
+     * Idledays
+     */
+    idleDays?: string;
 };
 
 /**
@@ -18419,6 +18564,10 @@ export type OutputKpiWonWithoutProjectStart = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18445,6 +18594,10 @@ export type KpiBlockedDeliverablesSummary = {
      * Rejectedcount
      */
     rejectedCount?: string;
+    /**
+     * Stuckdays
+     */
+    stuckDays?: string;
 };
 
 /**
@@ -18458,6 +18611,10 @@ export type OutputKpiBlockedDeliverables = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18476,6 +18633,10 @@ export type KpiWorkItemsDueSummary = {
      * Overduecount
      */
     overdueCount?: string;
+    /**
+     * Duedays
+     */
+    dueDays?: string;
 };
 
 /**
@@ -18489,6 +18650,10 @@ export type OutputKpiWorkItemsDue = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18503,6 +18668,14 @@ export type KpiProjectsAtRiskSummary = {
      * Count
      */
     count?: string;
+    /**
+     * Deadlinedays
+     */
+    deadlineDays?: string;
+    /**
+     * Completionpct
+     */
+    completionPct?: string;
 };
 
 /**
@@ -18516,6 +18689,10 @@ export type OutputKpiProjectsAtRisk = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18538,6 +18715,10 @@ export type KpiStaleOperationalItemsSummary = {
      * Oldestdays
      */
     oldestDays?: string;
+    /**
+     * Staledays
+     */
+    staleDays?: string;
 };
 
 /**
@@ -18551,6 +18732,10 @@ export type OutputKpiStaleOperationalItems = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18616,6 +18801,14 @@ export type KpiProcessBottlenecksSummary = {
      * Worststagecount
      */
     worstStageCount?: string;
+    /**
+     * Bottleneckitems
+     */
+    bottleneckItems?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18629,6 +18822,10 @@ export type OutputKpiProcessBottlenecks = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18655,6 +18852,14 @@ export type KpiTeamWorkloadSummary = {
      * Avgitemspermember
      */
     avgItemsPerMember?: string;
+    /**
+     * Overloadeditems
+     */
+    overloadedItems?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18668,6 +18873,10 @@ export type OutputKpiTeamWorkload = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18694,6 +18903,10 @@ export type KpiUnassignedItemsSummary = {
      * Workcount
      */
     workCount?: string;
+    /**
+     * Status
+     */
+    status?: string;
 };
 
 /**
@@ -18707,6 +18920,10 @@ export type OutputKpiUnassignedItems = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18758,6 +18975,10 @@ export type OutputKpiRevenueAtRisk = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18776,6 +18997,10 @@ export type KpiExpiringApiKeysSummary = {
      * Expiringtoday
      */
     expiringToday?: string;
+    /**
+     * Expiringdays
+     */
+    expiringDays?: string;
 };
 
 /**
@@ -18789,6 +19014,10 @@ export type OutputKpiExpiringApiKeys = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18807,6 +19036,10 @@ export type KpiInactivePartnershipsSummary = {
      * Longestinactivedays
      */
     longestInactiveDays?: string;
+    /**
+     * Inactivedays
+     */
+    inactiveDays?: string;
 };
 
 /**
@@ -18820,6 +19053,10 @@ export type OutputKpiInactivePartnerships = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -18842,6 +19079,10 @@ export type KpiExpiringWarrantiesSummary = {
      * Expiringthisweek
      */
     expiringThisWeek?: string;
+    /**
+     * Expiringdays
+     */
+    expiringDays?: string;
 };
 
 /**
@@ -18855,6 +19096,10 @@ export type OutputKpiExpiringWarranties = {
     items?: Array<{
         [key: string]: unknown;
     }>;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
 };
 
 /**
@@ -19967,7 +20212,7 @@ export type OutputCustomerPortalProjects = {
     /**
      * Total Accepted Amount
      */
-    total_accepted_amount?: number | string | null;
+    total_accepted_amount?: string | null;
     /**
      * Total By Currency
      */
@@ -20005,7 +20250,7 @@ export type PortalCurrencyTotal = {
     /**
      * Amount
      */
-    amount: number | string;
+    amount: string;
 };
 
 /**
@@ -20325,7 +20570,7 @@ export type PortalQuoteCatalogItem = {
     /**
      * Price
      */
-    price?: number | string | null;
+    price?: string | null;
     /**
      * Currency
      */
@@ -20578,7 +20823,7 @@ export type PortalOrder = {
     /**
      * Total
      */
-    total: number | string;
+    total: string;
     /**
      * Lines
      */
@@ -20614,11 +20859,11 @@ export type PortalOrderLineOutput = {
     /**
      * Unit Price
      */
-    unit_price: number | string;
+    unit_price: string;
     /**
      * Total
      */
-    total: number | string;
+    total: string;
     /**
      * Status Name
      */
@@ -22783,11 +23028,11 @@ export type OutputRfpItem = {
     /**
      * Budget Min
      */
-    budget_min: number | string | null;
+    budget_min: string | null;
     /**
      * Budget Max
      */
-    budget_max: number | string | null;
+    budget_max: string | null;
     /**
      * Submission Deadline
      */
@@ -22847,11 +23092,11 @@ export type OutputOurRfpItem = {
     /**
      * Budget Min
      */
-    budget_min: number | string | null;
+    budget_min: string | null;
     /**
      * Budget Max
      */
-    budget_max: number | string | null;
+    budget_max: string | null;
     /**
      * Submission Deadline
      */
@@ -22911,11 +23156,11 @@ export type OutputIncomingRfpItem = {
     /**
      * Budget Min
      */
-    budget_min: number | string | null;
+    budget_min: string | null;
     /**
      * Budget Max
      */
-    budget_max: number | string | null;
+    budget_max: string | null;
     /**
      * Submission Deadline
      */
@@ -22991,11 +23236,11 @@ export type OutputRfpDetail = {
     /**
      * Budget Min
      */
-    budget_min: number | string | null;
+    budget_min: string | null;
     /**
      * Budget Max
      */
-    budget_max: number | string | null;
+    budget_max: string | null;
     /**
      * Submission Deadline
      */
@@ -23143,11 +23388,11 @@ export type OutputSolicitationDetail = {
     /**
      * Budget Min
      */
-    budget_min: number | string | null;
+    budget_min: string | null;
     /**
      * Budget Max
      */
-    budget_max: number | string | null;
+    budget_max: string | null;
     /**
      * Submission Deadline
      */
@@ -23386,7 +23631,7 @@ export type OverviewKpis = {
     /**
      * New Customers Change Percent
      */
-    new_customers_change_percent?: number | string | null;
+    new_customers_change_percent?: string | null;
     /**
      * New Customers Trend
      */
@@ -23398,15 +23643,15 @@ export type OverviewKpis = {
     /**
      * Won Revenue
      */
-    won_revenue?: number | string | null;
+    won_revenue?: string | null;
     /**
      * Won Revenue Previous
      */
-    won_revenue_previous?: number | string | null;
+    won_revenue_previous?: string | null;
     /**
      * Won Revenue Change Percent
      */
-    won_revenue_change_percent?: number | string | null;
+    won_revenue_change_percent?: string | null;
     /**
      * Won Revenue Trend
      */
@@ -23430,7 +23675,7 @@ export type OverviewKpis = {
     /**
      * Projects Started Change Percent
      */
-    projects_started_change_percent?: number | string | null;
+    projects_started_change_percent?: string | null;
     /**
      * Projects Trend
      */
@@ -23502,7 +23747,7 @@ export type AnalyticsAlertItem = {
     /**
      * Amount
      */
-    amount?: number | string | null;
+    amount?: string | null;
     /**
      * Currency
      */
@@ -23622,15 +23867,15 @@ export type AnalyticsTrendItem = {
     /**
      * Current Value
      */
-    current_value?: number | string | null;
+    current_value?: string | null;
     /**
      * Previous Value
      */
-    previous_value?: number | string | null;
+    previous_value?: string | null;
     /**
      * Change Percent
      */
-    change_percent?: number | string | null;
+    change_percent?: string | null;
     /**
      * Trend
      */
@@ -23786,35 +24031,35 @@ export type AnalyticsCashflowOverview = {
     /**
      * Total Income Scheduled
      */
-    total_income_scheduled?: number | string | null;
+    total_income_scheduled?: string | null;
     /**
      * Total Income Realized
      */
-    total_income_realized?: number | string | null;
+    total_income_realized?: string | null;
     /**
      * Total Payments Scheduled
      */
-    total_payments_scheduled?: number | string | null;
+    total_payments_scheduled?: string | null;
     /**
      * Total Payments Realized
      */
-    total_payments_realized?: number | string | null;
+    total_payments_realized?: string | null;
     /**
      * Net Position Scheduled
      */
-    net_position_scheduled?: number | string | null;
+    net_position_scheduled?: string | null;
     /**
      * Net Position Realized
      */
-    net_position_realized?: number | string | null;
+    net_position_realized?: string | null;
     /**
      * Income Collected Percent
      */
-    income_collected_percent?: number | string | null;
+    income_collected_percent?: string | null;
     /**
      * Payments Made Percent
      */
-    payments_made_percent?: number | string | null;
+    payments_made_percent?: string | null;
     /**
      * Outflows Tracked
      */
@@ -23846,27 +24091,27 @@ export type AnalyticsCashflowBucket = {
     /**
      * Income Projected
      */
-    income_projected?: number | string | null;
+    income_projected?: string | null;
     /**
      * Income Realized
      */
-    income_realized?: number | string | null;
+    income_realized?: string | null;
     /**
      * Payments Projected
      */
-    payments_projected?: number | string | null;
+    payments_projected?: string | null;
     /**
      * Payments Realized
      */
-    payments_realized?: number | string | null;
+    payments_realized?: string | null;
     /**
      * Net Projected
      */
-    net_projected?: number | string | null;
+    net_projected?: string | null;
     /**
      * Net Realized
      */
-    net_realized?: number | string | null;
+    net_realized?: string | null;
 };
 
 /**
@@ -24070,11 +24315,11 @@ export type AnalyticsCashflowSourceItem = {
     /**
      * Amount Scheduled
      */
-    amount_scheduled?: number | string | null;
+    amount_scheduled?: string | null;
     /**
      * Amount Realized
      */
-    amount_realized?: number | string | null;
+    amount_realized?: string | null;
 };
 
 /**
@@ -24158,11 +24403,11 @@ export type SalesKpis = {
     /**
      * Win Rate Percent
      */
-    win_rate_percent?: number | string | null;
+    win_rate_percent?: string | null;
     /**
      * Win Rate Benchmark
      */
-    win_rate_benchmark: number | string;
+    win_rate_benchmark: string;
     /**
      * Win Rate Status
      */
@@ -24178,7 +24423,7 @@ export type SalesKpis = {
     /**
      * Avg Deal Size
      */
-    avg_deal_size?: number | string | null;
+    avg_deal_size?: string | null;
     /**
      * Avg Deal Size Status
      */
@@ -24186,15 +24431,15 @@ export type SalesKpis = {
     /**
      * Largest Deal Value
      */
-    largest_deal_value?: number | string | null;
+    largest_deal_value?: string | null;
     /**
      * Smallest Deal Value
      */
-    smallest_deal_value?: number | string | null;
+    smallest_deal_value?: string | null;
     /**
      * Sales Velocity
      */
-    sales_velocity?: number | string | null;
+    sales_velocity?: string | null;
     /**
      * Sales Velocity Status
      */
@@ -24206,11 +24451,11 @@ export type SalesKpis = {
     /**
      * Revenue Won Period
      */
-    revenue_won_period?: number | string | null;
+    revenue_won_period?: string | null;
     /**
      * Revenue Won Previous
      */
-    revenue_won_previous?: number | string | null;
+    revenue_won_previous?: string | null;
     /**
      * Revenue Won Trend
      */
@@ -24222,11 +24467,11 @@ export type SalesKpis = {
     /**
      * Pipeline Total Value
      */
-    pipeline_total_value?: number | string | null;
+    pipeline_total_value?: string | null;
     /**
      * Pipeline Weighted Value
      */
-    pipeline_weighted_value?: number | string | null;
+    pipeline_weighted_value?: string | null;
     /**
      * Pipeline Weighted Waiting On
      */
@@ -24238,7 +24483,7 @@ export type SalesKpis = {
     /**
      * Pipeline Value Slower Than Usual
      */
-    pipeline_value_slower_than_usual?: number | string | null;
+    pipeline_value_slower_than_usual?: string | null;
     /**
      * Pipeline Status
      */
@@ -24326,7 +24571,7 @@ export type AnalyticsSalesFunnel = {
     /**
      * Total Value
      */
-    total_value?: number | string | null;
+    total_value?: string | null;
 };
 
 /**
@@ -24424,11 +24669,11 @@ export type AnalyticsSalesPipeline = {
     /**
      * Total Pipeline Value
      */
-    total_pipeline_value?: number | string | null;
+    total_pipeline_value?: string | null;
     /**
      * Weighted Pipeline Value
      */
-    weighted_pipeline_value?: number | string | null;
+    weighted_pipeline_value?: string | null;
     /**
      * Weighted Waiting On
      */
@@ -24440,7 +24685,7 @@ export type AnalyticsSalesPipeline = {
     /**
      * Value Slower Than Usual
      */
-    value_slower_than_usual?: number | string | null;
+    value_slower_than_usual?: string | null;
     /**
      * Uncovered Currencies
      */
@@ -24448,7 +24693,7 @@ export type AnalyticsSalesPipeline = {
     /**
      * Coverage Percent
      */
-    coverage_percent?: number | string | null;
+    coverage_percent?: string | null;
     /**
      * Total Deals
      */
@@ -24492,15 +24737,15 @@ export type AnalyticsSalesPipelineStage = {
     /**
      * Probability Percent
      */
-    probability_percent?: number | string | null;
+    probability_percent?: string | null;
     /**
      * Probability Low
      */
-    probability_low?: number | string | null;
+    probability_low?: string | null;
     /**
      * Probability High
      */
-    probability_high?: number | string | null;
+    probability_high?: string | null;
     /**
      * Outcomes Known
      */
@@ -24544,11 +24789,11 @@ export type AnalyticsSalesPipelineStage = {
     /**
      * Total Value
      */
-    total_value?: number | string | null;
+    total_value?: string | null;
     /**
      * Weighted Value
      */
-    weighted_value?: number | string | null;
+    weighted_value?: string | null;
     /**
      * Deals Slower Than Usual
      */
@@ -24556,7 +24801,7 @@ export type AnalyticsSalesPipelineStage = {
     /**
      * Value Slower Than Usual
      */
-    value_slower_than_usual?: number | string | null;
+    value_slower_than_usual?: string | null;
     /**
      * Avg Days In Stage
      */
@@ -24592,25 +24837,25 @@ export type AnalyticsPerformanceEntry = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Win Rate
      */
-    win_rate?: number | string | null;
+    win_rate?: string | null;
     /**
      * Avg Deal Size
      */
-    avg_deal_size?: number | string | null;
+    avg_deal_size?: string | null;
     /**
      * Prev Revenue
      */
-    prev_revenue?: number | string | null;
+    prev_revenue?: string | null;
     /**
      * Revenue Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    revenue_change_pct?: number | string | null;
+    revenue_change_pct?: string | null;
     /**
      * Currency
      */
@@ -24698,7 +24943,7 @@ export type AnalyticsSalesPerformance = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Deals Won
      */
@@ -24710,21 +24955,21 @@ export type AnalyticsSalesPerformance = {
     /**
      * Win Rate
      */
-    win_rate?: number | string | null;
+    win_rate?: string | null;
     /**
      * Avg Deal Size
      */
-    avg_deal_size?: number | string | null;
+    avg_deal_size?: string | null;
     /**
      * Prev Total Revenue
      */
-    prev_total_revenue?: number | string | null;
+    prev_total_revenue?: string | null;
     /**
      * Revenue Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    revenue_change_pct?: number | string | null;
+    revenue_change_pct?: string | null;
     /**
      * Uncovered Currencies
      */
@@ -24772,7 +25017,7 @@ export type TargetAttainmentEntry = {
     /**
      * Target
      */
-    target: number | string;
+    target: string;
     /**
      * Currency
      */
@@ -24780,11 +25025,11 @@ export type TargetAttainmentEntry = {
     /**
      * Actual
      */
-    actual?: number | string | null;
+    actual?: string | null;
     /**
      * Attainment Pct
      */
-    attainment_pct?: number | string | null;
+    attainment_pct?: string | null;
     /**
      * Band Name
      */
@@ -24804,23 +25049,23 @@ export type TargetAttainmentEntry = {
     /**
      * Expected To Date
      */
-    expected_to_date?: number | string | null;
+    expected_to_date?: string | null;
     /**
      * Expected Pct
      */
-    expected_pct?: number | string | null;
+    expected_pct?: string | null;
     /**
      * Pace Gap
      */
-    pace_gap?: number | string | null;
+    pace_gap?: string | null;
     /**
      * Elapsed
      */
-    elapsed?: number | string;
+    elapsed?: string;
     /**
      * Period Length
      */
-    period_length?: number | string;
+    period_length?: string;
     /**
      * Length Unit
      */
@@ -24868,7 +25113,7 @@ export type TargetAttainmentEntry = {
     /**
      * Scale Max Pct
      */
-    scale_max_pct?: number | string;
+    scale_max_pct?: string;
 };
 
 /**
@@ -24885,7 +25130,7 @@ export type TargetBandRung = {
     /**
      * Threshold Percent
      */
-    threshold_percent: number | string;
+    threshold_percent: string;
 };
 
 /**
@@ -24904,7 +25149,7 @@ export type TargetBandSegment = {
     /**
      * Width Pct
      */
-    width_pct: number | string;
+    width_pct: string;
     /**
      * Achieved
      */
@@ -24920,7 +25165,7 @@ export type TargetSource = {
     /**
      * Amount
      */
-    amount: number | string;
+    amount: string;
     /**
      * Currency
      */
@@ -24936,7 +25181,7 @@ export type TargetSource = {
     /**
      * Per Month
      */
-    per_month: number | string;
+    per_month: string;
 };
 
 /**
@@ -25028,7 +25273,7 @@ export type AnalyticsSalespersonSales = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Deals Won
      */
@@ -25040,21 +25285,21 @@ export type AnalyticsSalespersonSales = {
     /**
      * Win Rate
      */
-    win_rate?: number | string | null;
+    win_rate?: string | null;
     /**
      * Avg Deal Size
      */
-    avg_deal_size?: number | string | null;
+    avg_deal_size?: string | null;
     /**
      * Prev Revenue
      */
-    prev_revenue?: number | string | null;
+    prev_revenue?: string | null;
     /**
      * Revenue Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    revenue_change_pct?: number | string | null;
+    revenue_change_pct?: string | null;
     /**
      * Rows
      */
@@ -25110,7 +25355,7 @@ export type SalesSeriesPoint = {
     /**
      * Value
      */
-    value: number | string;
+    value: string;
 };
 
 /**
@@ -25126,7 +25371,7 @@ export type SalespersonSaleRow = {
     /**
      * Value
      */
-    value: number | string;
+    value: string;
     /**
      * Currency
      */
@@ -25239,7 +25484,7 @@ export type AnalyticsSalesConversion = {
     /**
      * Overall Conversion Rate
      */
-    overall_conversion_rate: number | string;
+    overall_conversion_rate: string;
     /**
      * Total Deals Created
      */
@@ -25263,27 +25508,27 @@ export type AnalyticsSalesConversion = {
     /**
      * Win Rate
      */
-    win_rate: number | string;
+    win_rate: string;
     /**
      * Prev Conversion Rate
      */
-    prev_conversion_rate?: number | string | null;
+    prev_conversion_rate?: string | null;
     /**
      * Prev Win Rate
      */
-    prev_win_rate?: number | string | null;
+    prev_win_rate?: string | null;
     /**
      * Conversion Rate Change
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    conversion_rate_change?: number | string | null;
+    conversion_rate_change?: string | null;
     /**
      * Win Rate Change
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    win_rate_change?: number | string | null;
+    win_rate_change?: string | null;
     /**
      * Funnel Id
      */
@@ -25339,7 +25584,7 @@ export type AnalyticsSalesConversionFunnelSummary = {
     /**
      * Funnel Conversion Rate
      */
-    funnel_conversion_rate: number | string;
+    funnel_conversion_rate: string;
 };
 
 /**
@@ -25383,7 +25628,7 @@ export type AnalyticsSalesConversionStage = {
     /**
      * Conversion Rate
      */
-    conversion_rate: number | string;
+    conversion_rate: string;
     /**
      * Avg Days In Stage
      */
@@ -25391,13 +25636,13 @@ export type AnalyticsSalesConversionStage = {
     /**
      * Prev Conversion Rate
      */
-    prev_conversion_rate?: number | string | null;
+    prev_conversion_rate?: string | null;
     /**
      * Conversion Rate Change
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    conversion_rate_change?: number | string | null;
+    conversion_rate_change?: string | null;
 };
 
 /**
@@ -25484,19 +25729,19 @@ export type AnalyticsSalesForecast = {
     /**
      * Total Pipeline Value
      */
-    total_pipeline_value?: number | string | null;
+    total_pipeline_value?: string | null;
     /**
      * Total Weighted Value
      */
-    total_weighted_value?: number | string | null;
+    total_weighted_value?: string | null;
     /**
      * Total Best Case
      */
-    total_best_case?: number | string | null;
+    total_best_case?: string | null;
     /**
      * Total Worst Case
      */
-    total_worst_case?: number | string | null;
+    total_worst_case?: string | null;
     /**
      * Weighted Waiting On
      */
@@ -25508,7 +25753,7 @@ export type AnalyticsSalesForecast = {
     /**
      * Value Slower Than Usual
      */
-    value_slower_than_usual?: number | string | null;
+    value_slower_than_usual?: string | null;
     /**
      * Total Deals
      */
@@ -25516,7 +25761,7 @@ export type AnalyticsSalesForecast = {
     /**
      * Avg Deal Size
      */
-    avg_deal_size?: number | string | null;
+    avg_deal_size?: string | null;
     /**
      * Avg Sales Cycle Days
      */
@@ -25536,7 +25781,7 @@ export type AnalyticsSalesForecast = {
     /**
      * Value Without Close Date
      */
-    value_without_close_date?: number | string | null;
+    value_without_close_date?: string | null;
     /**
      * Deals Placed By Estimate
      */
@@ -25544,7 +25789,7 @@ export type AnalyticsSalesForecast = {
     /**
      * Value Placed By Estimate
      */
-    value_placed_by_estimate?: number | string | null;
+    value_placed_by_estimate?: string | null;
     /**
      * Close Date Waiting On
      */
@@ -25580,19 +25825,19 @@ export type AnalyticsSalesForecastBucket = {
     /**
      * Pipeline Value
      */
-    pipeline_value?: number | string | null;
+    pipeline_value?: string | null;
     /**
      * Weighted Value
      */
-    weighted_value?: number | string | null;
+    weighted_value?: string | null;
     /**
      * Best Case
      */
-    best_case?: number | string | null;
+    best_case?: string | null;
     /**
      * Worst Case
      */
-    worst_case?: number | string | null;
+    worst_case?: string | null;
 };
 
 /**
@@ -25620,14 +25865,1020 @@ export type StageNotTimedYet = {
 };
 
 /**
- * AnalyticsSalesLeads
+ * AnalyticsLeadPerson
+ *
+ * One person's lead figures: what waits for attention now among the open leads they hold; the
+ * touches they logged in the period; how fast the leads they hold moved; and what those leads
+ * produced. Each figure of the period has the period before beside it.
+ *
+ * A touch counts for the person who logged it, wherever the lead is now. Speed and what was
+ * produced are those of the leads the person holds now. Nothing here is about anyone else: there
+ * is no workspace figure and no rank.
+ */
+export type AnalyticsLeadPerson = {
+    /**
+     * Period
+     */
+    period?: string;
+    /**
+     * Temporal Type
+     */
+    temporal_type?: string;
+    /**
+     * Generated At
+     */
+    generated_at?: string | null;
+    /**
+     * Period Label
+     */
+    period_label?: string | null;
+    /**
+     * Horizon
+     */
+    horizon?: string | null;
+    /**
+     * Horizon Label
+     */
+    horizon_label?: string | null;
+    /**
+     * Horizon Options
+     */
+    horizon_options?: Array<HorizonOption> | null;
+    /**
+     * Compare
+     */
+    compare?: string | null;
+    /**
+     * Compare Label
+     */
+    compare_label?: string | null;
+    /**
+     * Compare Options
+     */
+    compare_options?: Array<CompareOption> | null;
+    /**
+     * Filter Severity
+     */
+    filter_severity?: string | null;
+    /**
+     * Filter Severity Label
+     */
+    filter_severity_label?: string | null;
+    /**
+     * Filter Category
+     */
+    filter_category?: string | null;
+    /**
+     * Filter Category Label
+     */
+    filter_category_label?: string | null;
+    /**
+     * Filter Type
+     */
+    filter_type?: string | null;
+    /**
+     * Filter Type Label
+     */
+    filter_type_label?: string | null;
+    /**
+     * Member Id
+     */
+    member_id: string;
+    /**
+     * Member Name
+     */
+    member_name: string;
+    now: LeadPersonNow;
+    /**
+     * Stale Days
+     */
+    stale_days?: number;
+    /**
+     * Stale Days Source
+     */
+    stale_days_source?: string;
+    effort: LeadPersonEffort;
+    speed: LeadPersonSpeed;
+    produced: LeadPersonYield;
+    produced_before: LeadPersonYield;
+    /**
+     * Previous Start
+     */
+    previous_start: string;
+    /**
+     * Previous End
+     */
+    previous_end: string;
+    /**
+     * Leads Not Counted
+     */
+    leads_not_counted?: number;
+    /**
+     * Touches Not Counted
+     */
+    touches_not_counted?: number;
+    /**
+     * Terms
+     */
+    terms?: Array<KpiTermUsed>;
+    /**
+     * Touch Kinds
+     */
+    touch_kinds?: Array<LeadTouchKind>;
+};
+
+/**
+ * LeadEffortWeek
+ *
+ * One week of the period: the Monday it starts on, and how it is named on the chart.
+ */
+export type LeadEffortWeek = {
+    /**
+     * Start
+     */
+    start: string;
+    /**
+     * Label
+     */
+    label: string;
+};
+
+/**
+ * LeadPersonEffort
+ *
+ * The touches one person logged on leads in the period, beside the period before.
+ */
+export type LeadPersonEffort = {
+    /**
+     * Touches
+     */
+    touches?: number;
+    /**
+     * Leads Touched
+     */
+    leads_touched?: number;
+    /**
+     * Previous Touches
+     */
+    previous_touches?: number;
+    /**
+     * Previous Leads Touched
+     */
+    previous_leads_touched?: number;
+    /**
+     * Kinds
+     */
+    kinds?: Array<LeadTouchKindCount>;
+    /**
+     * Weeks
+     */
+    weeks?: Array<LeadEffortWeek>;
+    /**
+     * Per Week
+     */
+    per_week?: Array<number>;
+    /**
+     * Leads Held By Others
+     */
+    leads_held_by_others?: number;
+};
+
+/**
+ * LeadPersonNow
+ *
+ * The open leads one person holds, and how many of them wait for attention.
+ */
+export type LeadPersonNow = {
+    /**
+     * Open
+     */
+    open?: number;
+    /**
+     * Overdue
+     */
+    overdue?: number;
+    /**
+     * No Next Step
+     */
+    no_next_step?: number;
+    /**
+     * Stale
+     */
+    stale?: number;
+    /**
+     * Nurtured Waiting
+     */
+    nurtured_waiting?: number;
+    /**
+     * Newly Held
+     */
+    newly_held?: number;
+};
+
+/**
+ * LeadPersonSpeed
+ *
+ * How fast the leads one person holds moved in the period.
+ */
+export type LeadPersonSpeed = {
+    first_touch: LeadPersonTime;
+    /**
+     * Claimed Not Touched
+     */
+    claimed_not_touched?: number;
+    /**
+     * In Status
+     */
+    in_status?: Array<LeadPersonTime>;
+    /**
+     * Without Claim Time
+     */
+    without_claim_time?: number;
+};
+
+/**
+ * LeadPersonTime
+ *
+ * How long something took for one person: the cases counted, the middle case and the one nine
+ * in ten did not exceed, with the period before beside. A time is empty while there is no case.
+ */
+export type LeadPersonTime = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Cases
+     */
+    cases?: number;
+    /**
+     * Middle
+     */
+    middle?: number | null;
+    /**
+     * Usual
+     */
+    usual?: number | null;
+    /**
+     * Previous Cases
+     */
+    previous_cases?: number;
+    /**
+     * Previous Middle
+     */
+    previous_middle?: number | null;
+};
+
+/**
+ * LeadPersonYield
+ *
+ * What the leads one person holds produced, among those first contacted in a period.
+ */
+export type LeadPersonYield = {
+    /**
+     * Contacted
+     */
+    contacted?: number;
+    replied: LeadShare;
+    qualified: LeadShare;
+    opportunity: LeadShare;
+    proposal?: LeadShare | null;
+    won?: LeadShare | null;
+};
+
+/**
+ * LeadShare
+ *
+ * A share of a number of leads, with its likely range. The share is empty while there is no lead.
+ */
+export type LeadShare = {
+    /**
+     * Reached
+     */
+    reached: number;
+    /**
+     * Of
+     */
+    of: number;
+    /**
+     * Percent
+     */
+    percent?: string | null;
+    /**
+     * Low
+     */
+    low?: string | null;
+    /**
+     * High
+     */
+    high?: string | null;
+};
+
+/**
+ * LeadTouchKind
+ *
+ * A kind of touch that was logged in the period: a column of the effort table.
+ */
+export type LeadTouchKind = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
+};
+
+/**
+ * LeadTouchKindCount
+ *
+ * How many touches of one kind were logged.
+ */
+export type LeadTouchKindCount = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Count
+     */
+    count?: number;
+};
+
+/**
+ * AnalyticsLeadsKpis
+ *
+ * The key figures of the Leads dashboard, among the leads the caller can see. Each is counted as
+ * the card that details it counts it.
+ *
+ * For the period: the leads first contacted and how many of them replied, the touches logged, and
+ * how the leads closed in the period ended. A lead closed in the period is one whose current
+ * status is a closed one, entered in the period. For now: open leads by status and how they are
+ * spread over people, the unclaimed and how long they have waited, and what waits for attention.
+ */
+export type AnalyticsLeadsKpis = {
+    /**
+     * Period
+     */
+    period?: string;
+    /**
+     * Temporal Type
+     */
+    temporal_type?: string;
+    /**
+     * Generated At
+     */
+    generated_at?: string | null;
+    /**
+     * Period Label
+     */
+    period_label?: string | null;
+    /**
+     * Horizon
+     */
+    horizon?: string | null;
+    /**
+     * Horizon Label
+     */
+    horizon_label?: string | null;
+    /**
+     * Horizon Options
+     */
+    horizon_options?: Array<HorizonOption> | null;
+    /**
+     * Compare
+     */
+    compare?: string | null;
+    /**
+     * Compare Label
+     */
+    compare_label?: string | null;
+    /**
+     * Compare Options
+     */
+    compare_options?: Array<CompareOption> | null;
+    /**
+     * Filter Severity
+     */
+    filter_severity?: string | null;
+    /**
+     * Filter Severity Label
+     */
+    filter_severity_label?: string | null;
+    /**
+     * Filter Category
+     */
+    filter_category?: string | null;
+    /**
+     * Filter Category Label
+     */
+    filter_category_label?: string | null;
+    /**
+     * Filter Type
+     */
+    filter_type?: string | null;
+    /**
+     * Filter Type Label
+     */
+    filter_type_label?: string | null;
+    /**
+     * First Contacted
+     */
+    first_contacted?: number;
+    reply: LeadShare;
+    /**
+     * Touches
+     */
+    touches?: number;
+    /**
+     * Leads Touched
+     */
+    leads_touched?: number;
+    /**
+     * People Touching
+     */
+    people_touching?: number;
+    /**
+     * Closed
+     */
+    closed?: number;
+    /**
+     * Closed Opportunity
+     */
+    closed_opportunity?: number;
+    /**
+     * Closed Disqualified
+     */
+    closed_disqualified?: number;
+    /**
+     * Closed Do Not Contact
+     */
+    closed_do_not_contact?: number;
+    conversion: LeadShare;
+    /**
+     * Open
+     */
+    open?: number;
+    /**
+     * By Status
+     */
+    by_status?: Array<LeadStatusCount>;
+    /**
+     * Owners
+     */
+    owners?: number;
+    /**
+     * Max Load
+     */
+    max_load?: number;
+    /**
+     * Unclaimed
+     */
+    unclaimed?: number;
+    /**
+     * Unclaimed Wait Middle
+     */
+    unclaimed_wait_middle?: number | null;
+    /**
+     * Unclaimed Wait Usual
+     */
+    unclaimed_wait_usual?: number | null;
+    /**
+     * Overdue
+     */
+    overdue?: number;
+    /**
+     * Overdue Status
+     */
+    overdue_status?: string;
+    /**
+     * Overdue Alarm
+     */
+    overdue_alarm?: number;
+    /**
+     * Overdue Alarm Source
+     */
+    overdue_alarm_source?: string;
+    /**
+     * No Next Step
+     */
+    no_next_step?: number;
+    /**
+     * Stale
+     */
+    stale?: number;
+    /**
+     * Stale Days
+     */
+    stale_days?: number;
+    /**
+     * Stale Days Source
+     */
+    stale_days_source?: string;
+    /**
+     * Nurtured Waiting
+     */
+    nurtured_waiting?: number;
+    /**
+     * Newly Held
+     */
+    newly_held?: number;
+    /**
+     * Leads Not Counted
+     */
+    leads_not_counted?: number;
+};
+
+/**
+ * LeadStatusCount
+ *
+ * How many open leads are in one status.
+ */
+export type LeadStatusCount = {
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Count
+     */
+    count?: number;
+};
+
+/**
+ * AnalyticsLeadsDiscipline
+ *
+ * What waits for attention now among the open leads the caller can see, per person and per list.
+ *
+ * Overdue, no next step and stale mean here what they mean on the worklist and on the Leads card.
+ * Stale is measured by the workspace's own number of days, or the platform's starting value where
+ * the workspace has stated none: the lead's owner has held it that long with no activity. A nurtured
+ * lead is not stale while its next step is ahead, nor a lead that came to its owner more recently.
+ */
+export type AnalyticsLeadsDiscipline = {
+    /**
+     * Period
+     */
+    period?: string;
+    /**
+     * Temporal Type
+     */
+    temporal_type?: string;
+    /**
+     * Generated At
+     */
+    generated_at?: string | null;
+    /**
+     * Period Label
+     */
+    period_label?: string | null;
+    /**
+     * Horizon
+     */
+    horizon?: string | null;
+    /**
+     * Horizon Label
+     */
+    horizon_label?: string | null;
+    /**
+     * Horizon Options
+     */
+    horizon_options?: Array<HorizonOption> | null;
+    /**
+     * Compare
+     */
+    compare?: string | null;
+    /**
+     * Compare Label
+     */
+    compare_label?: string | null;
+    /**
+     * Compare Options
+     */
+    compare_options?: Array<CompareOption> | null;
+    /**
+     * Filter Severity
+     */
+    filter_severity?: string | null;
+    /**
+     * Filter Severity Label
+     */
+    filter_severity_label?: string | null;
+    /**
+     * Filter Category
+     */
+    filter_category?: string | null;
+    /**
+     * Filter Category Label
+     */
+    filter_category_label?: string | null;
+    /**
+     * Filter Type
+     */
+    filter_type?: string | null;
+    /**
+     * Filter Type Label
+     */
+    filter_type_label?: string | null;
+    /**
+     * People
+     */
+    people?: Array<LeadDisciplineRow>;
+    /**
+     * Lists
+     */
+    lists?: Array<LeadDisciplineRow>;
+    workspace?: LeadDisciplineRow | null;
+    /**
+     * Stale Days
+     */
+    stale_days?: number;
+    /**
+     * Stale Days Source
+     */
+    stale_days_source?: string;
+    /**
+     * Nurtured Waiting
+     */
+    nurtured_waiting?: number;
+    /**
+     * Newly Held
+     */
+    newly_held?: number;
+    /**
+     * Leads Not Counted
+     */
+    leads_not_counted?: number;
+};
+
+/**
+ * LeadDisciplineRow
+ *
+ * The open leads of one person, or of one list, and how many of them wait for attention.
+ */
+export type LeadDisciplineRow = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Open
+     */
+    open?: number;
+    /**
+     * Overdue
+     */
+    overdue?: number;
+    /**
+     * No Next Step
+     */
+    no_next_step?: number;
+    /**
+     * Stale
+     */
+    stale?: number;
+    /**
+     * Unclaimed
+     */
+    unclaimed?: number;
+};
+
+/**
+ * AnalyticsLeadsEffort
+ *
+ * The touches logged on leads in the period, per person: by kind, on how many leads, and week by week.
+ *
+ * A touch is an activity a member logged on a lead, of a kind that reaches out: phone, email,
+ * video, chat, meeting, social media, presentation. A note or a task is not one, nor is a website
+ * inquiry or signup. A touch counts for the person who logged it, wherever the lead is now.
+ */
+export type AnalyticsLeadsEffort = {
+    /**
+     * Period
+     */
+    period?: string;
+    /**
+     * Temporal Type
+     */
+    temporal_type?: string;
+    /**
+     * Generated At
+     */
+    generated_at?: string | null;
+    /**
+     * Period Label
+     */
+    period_label?: string | null;
+    /**
+     * Horizon
+     */
+    horizon?: string | null;
+    /**
+     * Horizon Label
+     */
+    horizon_label?: string | null;
+    /**
+     * Horizon Options
+     */
+    horizon_options?: Array<HorizonOption> | null;
+    /**
+     * Compare
+     */
+    compare?: string | null;
+    /**
+     * Compare Label
+     */
+    compare_label?: string | null;
+    /**
+     * Compare Options
+     */
+    compare_options?: Array<CompareOption> | null;
+    /**
+     * Filter Severity
+     */
+    filter_severity?: string | null;
+    /**
+     * Filter Severity Label
+     */
+    filter_severity_label?: string | null;
+    /**
+     * Filter Category
+     */
+    filter_category?: string | null;
+    /**
+     * Filter Category Label
+     */
+    filter_category_label?: string | null;
+    /**
+     * Filter Type
+     */
+    filter_type?: string | null;
+    /**
+     * Filter Type Label
+     */
+    filter_type_label?: string | null;
+    /**
+     * Kinds
+     */
+    kinds?: Array<LeadTouchKind>;
+    /**
+     * People
+     */
+    people?: Array<LeadEffortRow>;
+    workspace?: LeadEffortRow | null;
+    /**
+     * Weeks
+     */
+    weeks?: Array<LeadEffortWeek>;
+    /**
+     * Series
+     */
+    series?: Array<LeadEffortSeries>;
+    before_reply?: LeadTouchesBeforeReply | null;
+    /**
+     * Touches Not Counted
+     */
+    touches_not_counted?: number;
+};
+
+/**
+ * LeadEffortRow
+ *
+ * The touches one person logged on leads in the period.
+ */
+export type LeadEffortRow = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Touches
+     */
+    touches?: number;
+    /**
+     * By Kind
+     */
+    by_kind?: Array<number>;
+    /**
+     * Leads Touched
+     */
+    leads_touched?: number;
+};
+
+/**
+ * LeadEffortSeries
+ *
+ * One person's touches week by week: one count per entry of `weeks`, in the same order.
+ */
+export type LeadEffortSeries = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Data
+     */
+    data?: Array<number>;
+};
+
+/**
+ * LeadTouchesBeforeReply
+ *
+ * How many touches the leads that replied in the period had been given before they replied.
+ */
+export type LeadTouchesBeforeReply = {
+    /**
+     * Leads
+     */
+    leads: number;
+    /**
+     * Middle
+     */
+    middle: string;
+    /**
+     * Average
+     */
+    average: string;
+    /**
+     * Most
+     */
+    most: number;
+};
+
+/**
+ * AnalyticsLeadsSpeed
+ *
+ * How fast leads move, among the leads the caller can see: from being claimed to the first touch
+ * (in hours, per person), waiting to be claimed (in days, per first list), in each status (in
+ * days), and from the first contact to an opportunity (in days).
+ *
+ * A lead belongs to the period by when the step ended: when it was claimed, when it left the
+ * status, when it became an opportunity. Times are whole hours or whole days, rounded down.
+ * The claim is the current owner's. The wait to be claimed runs from the day the lead was last
+ * left with nobody, on arriving or on release; a lead that came to its owner from another owner,
+ * or had one from the start, never waited and is counted beside.
+ */
+export type AnalyticsLeadsSpeed = {
+    /**
+     * Period
+     */
+    period?: string;
+    /**
+     * Temporal Type
+     */
+    temporal_type?: string;
+    /**
+     * Generated At
+     */
+    generated_at?: string | null;
+    /**
+     * Period Label
+     */
+    period_label?: string | null;
+    /**
+     * Horizon
+     */
+    horizon?: string | null;
+    /**
+     * Horizon Label
+     */
+    horizon_label?: string | null;
+    /**
+     * Horizon Options
+     */
+    horizon_options?: Array<HorizonOption> | null;
+    /**
+     * Compare
+     */
+    compare?: string | null;
+    /**
+     * Compare Label
+     */
+    compare_label?: string | null;
+    /**
+     * Compare Options
+     */
+    compare_options?: Array<CompareOption> | null;
+    /**
+     * Filter Severity
+     */
+    filter_severity?: string | null;
+    /**
+     * Filter Severity Label
+     */
+    filter_severity_label?: string | null;
+    /**
+     * Filter Category
+     */
+    filter_category?: string | null;
+    /**
+     * Filter Category Label
+     */
+    filter_category_label?: string | null;
+    /**
+     * Filter Type
+     */
+    filter_type?: string | null;
+    /**
+     * Filter Type Label
+     */
+    filter_type_label?: string | null;
+    /**
+     * First Touch
+     */
+    first_touch?: Array<LeadTimeRow>;
+    first_touch_workspace?: LeadTimeRow | null;
+    /**
+     * Claimed Not Touched
+     */
+    claimed_not_touched?: number;
+    /**
+     * Pool Wait
+     */
+    pool_wait?: Array<LeadTimeRow>;
+    pool_wait_workspace?: LeadTimeRow | null;
+    /**
+     * Claimed Never Waited
+     */
+    claimed_never_waited?: number;
+    /**
+     * In Status
+     */
+    in_status?: Array<LeadTimeRow>;
+    to_opportunity?: LeadTimeRow | null;
+    /**
+     * Without Claim Time
+     */
+    without_claim_time?: number;
+    /**
+     * Leads Not Counted
+     */
+    leads_not_counted?: number;
+};
+
+/**
+ * LeadTimeRow
+ *
+ * How long something took, read off the cases counted: the middle case, and the one that nine
+ * in ten did not exceed. Both are empty while there is no case.
+ */
+export type LeadTimeRow = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Cases
+     */
+    cases?: number;
+    /**
+     * Middle
+     */
+    middle?: number | null;
+    /**
+     * Usual
+     */
+    usual?: number | null;
+};
+
+/**
+ * AnalyticsLeadsYield
  *
  * What each lead list, or each lead source, produced among the leads first contacted in the period.
  *
  * A lead counts for a milestone if it ever reached it or anything beyond it, whatever happened
  * to it afterwards. Shares are given from the first contacted lead, with their likely range.
+ *
+ * A lead has a proposal when the customer it was converted into has a sales proposal made since
+ * the conversion, and is won when one of those is won. A proposal made for that customer before
+ * the lead was converted is not counted for the lead.
  */
-export type AnalyticsSalesLeads = {
+export type AnalyticsLeadsYield = {
     /**
      * Period
      */
@@ -25703,8 +26954,8 @@ export type AnalyticsSalesLeads = {
     /**
      * Rows
      */
-    rows?: Array<AnalyticsSalesLeadsRow>;
-    workspace?: AnalyticsSalesLeadsRow | null;
+    rows?: Array<AnalyticsLeadsYieldRow>;
+    workspace?: AnalyticsLeadsYieldRow | null;
     /**
      * Leads Not Contacted
      */
@@ -25712,11 +26963,11 @@ export type AnalyticsSalesLeads = {
 };
 
 /**
- * AnalyticsSalesLeadsRow
+ * AnalyticsLeadsYieldRow
  *
- * What the leads of one list, or from one source, produced.
+ * What the leads of one list, of one first list, or from one source, produced.
  */
-export type AnalyticsSalesLeadsRow = {
+export type AnalyticsLeadsYieldRow = {
     /**
      * Key
      */
@@ -25732,6 +26983,8 @@ export type AnalyticsSalesLeadsRow = {
     replied: LeadMilestoneRate;
     qualified: LeadMilestoneRate;
     opportunity: LeadMilestoneRate;
+    proposal?: LeadMilestoneRate | null;
+    won?: LeadMilestoneRate | null;
 };
 
 /**
@@ -25747,15 +27000,15 @@ export type LeadMilestoneRate = {
     /**
      * Percent
      */
-    percent?: number | string | null;
+    percent?: string | null;
     /**
      * Low
      */
-    low?: number | string | null;
+    low?: string | null;
     /**
      * High
      */
-    high?: number | string | null;
+    high?: string | null;
     /**
      * Verdict
      */
@@ -25857,13 +27110,13 @@ export type FinancialKpis = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Revenue Growth Percent
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    revenue_growth_percent?: number | string | null;
+    revenue_growth_percent?: string | null;
     /**
      * Revenue Status
      */
@@ -25871,11 +27124,11 @@ export type FinancialKpis = {
     /**
      * Recurring Revenue
      */
-    recurring_revenue?: number | string | null;
+    recurring_revenue?: string | null;
     /**
      * One Time Revenue
      */
-    one_time_revenue?: number | string | null;
+    one_time_revenue?: string | null;
     /**
      * Margin Tracked
      */
@@ -25883,11 +27136,11 @@ export type FinancialKpis = {
     /**
      * Gross Margin Percent
      */
-    gross_margin_percent?: number | string | null;
+    gross_margin_percent?: string | null;
     /**
      * Gross Margin Target
      */
-    gross_margin_target: number | string;
+    gross_margin_target: string;
     /**
      * Gross Margin Status
      */
@@ -25899,19 +27152,19 @@ export type FinancialKpis = {
     /**
      * Outstanding Ar
      */
-    outstanding_ar?: number | string | null;
+    outstanding_ar?: string | null;
     /**
      * Ar Current
      */
-    ar_current?: number | string | null;
+    ar_current?: string | null;
     /**
      * Ar Overdue
      */
-    ar_overdue?: number | string | null;
+    ar_overdue?: string | null;
     /**
      * Ar Overdue 30 Plus
      */
-    ar_overdue_30_plus?: number | string | null;
+    ar_overdue_30_plus?: string | null;
     /**
      * Ar Status
      */
@@ -25923,7 +27176,7 @@ export type FinancialKpis = {
     /**
      * Ar At Risk Percent
      */
-    ar_at_risk_percent?: number | string | null;
+    ar_at_risk_percent?: string | null;
     /**
      * Dso Days
      */
@@ -26019,23 +27272,23 @@ export type AnalyticsFinancialRevenue = {
     /**
      * Total Revenue
      */
-    total_revenue?: number | string | null;
+    total_revenue?: string | null;
     /**
      * Recurring Revenue
      */
-    recurring_revenue?: number | string | null;
+    recurring_revenue?: string | null;
     /**
      * One Time Revenue
      */
-    one_time_revenue?: number | string | null;
+    one_time_revenue?: string | null;
     /**
      * Recurring Percent
      */
-    recurring_percent?: number | string | null;
+    recurring_percent?: string | null;
     /**
      * One Time Percent
      */
-    one_time_percent?: number | string | null;
+    one_time_percent?: string | null;
     /**
      * Uncovered Currencies
      */
@@ -26055,33 +27308,33 @@ export type AnalyticsFinancialRevenue = {
     /**
      * Prev Total Revenue
      */
-    prev_total_revenue?: number | string | null;
+    prev_total_revenue?: string | null;
     /**
      * Prev Recurring Revenue
      */
-    prev_recurring_revenue?: number | string | null;
+    prev_recurring_revenue?: string | null;
     /**
      * Prev One Time Revenue
      */
-    prev_one_time_revenue?: number | string | null;
+    prev_one_time_revenue?: string | null;
     /**
      * Total Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    total_change_pct?: number | string | null;
+    total_change_pct?: string | null;
     /**
      * Recurring Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    recurring_change_pct?: number | string | null;
+    recurring_change_pct?: string | null;
     /**
      * One Time Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    one_time_change_pct?: number | string | null;
+    one_time_change_pct?: string | null;
 };
 
 /**
@@ -26101,11 +27354,11 @@ export type AnalyticsRevenueCategoryItem = {
     /**
      * Amount
      */
-    amount?: number | string | null;
+    amount?: string | null;
     /**
      * Percent Of Total
      */
-    percent_of_total?: number | string | null;
+    percent_of_total?: string | null;
 };
 
 /**
@@ -26121,15 +27374,15 @@ export type AnalyticsRevenueMonthItem = {
     /**
      * Recurring
      */
-    recurring?: number | string | null;
+    recurring?: string | null;
     /**
      * One Time
      */
-    one_time?: number | string | null;
+    one_time?: string | null;
     /**
      * Total
      */
-    total?: number | string | null;
+    total?: string | null;
 };
 
 /**
@@ -26145,11 +27398,11 @@ export type AnalyticsCostCategoryItem = {
     /**
      * Amount
      */
-    amount?: number | string | null;
+    amount?: string | null;
     /**
      * Percent Of Total
      */
-    percent_of_total?: number | string | null;
+    percent_of_total?: string | null;
 };
 
 /**
@@ -26165,15 +27418,15 @@ export type AnalyticsCostMonthItem = {
     /**
      * Direct
      */
-    direct?: number | string | null;
+    direct?: string | null;
     /**
      * Overhead
      */
-    overhead?: number | string | null;
+    overhead?: string | null;
     /**
      * Total
      */
-    total?: number | string | null;
+    total?: string | null;
 };
 
 /**
@@ -26253,23 +27506,23 @@ export type AnalyticsFinancialCosts = {
     /**
      * Total Costs
      */
-    total_costs?: number | string | null;
+    total_costs?: string | null;
     /**
      * Direct Costs
      */
-    direct_costs?: number | string | null;
+    direct_costs?: string | null;
     /**
      * Overhead Costs
      */
-    overhead_costs?: number | string | null;
+    overhead_costs?: string | null;
     /**
      * Direct Percent
      */
-    direct_percent?: number | string | null;
+    direct_percent?: string | null;
     /**
      * Overhead Percent
      */
-    overhead_percent?: number | string | null;
+    overhead_percent?: string | null;
     /**
      * Costs By Category
      */
@@ -26285,33 +27538,33 @@ export type AnalyticsFinancialCosts = {
     /**
      * Prev Total Costs
      */
-    prev_total_costs?: number | string | null;
+    prev_total_costs?: string | null;
     /**
      * Prev Direct Costs
      */
-    prev_direct_costs?: number | string | null;
+    prev_direct_costs?: string | null;
     /**
      * Prev Overhead Costs
      */
-    prev_overhead_costs?: number | string | null;
+    prev_overhead_costs?: string | null;
     /**
      * Total Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    total_change_pct?: number | string | null;
+    total_change_pct?: string | null;
     /**
      * Direct Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    direct_change_pct?: number | string | null;
+    direct_change_pct?: string | null;
     /**
      * Overhead Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    overhead_change_pct?: number | string | null;
+    overhead_change_pct?: string | null;
 };
 
 /**
@@ -26391,11 +27644,11 @@ export type AnalyticsFinancialMargins = {
     /**
      * Gross Margin Percent
      */
-    gross_margin_percent?: number | string | null;
+    gross_margin_percent?: string | null;
     /**
      * Contribution Margin Percent
      */
-    contribution_margin_percent?: number | string | null;
+    contribution_margin_percent?: string | null;
     /**
      * No Costs Recorded
      */
@@ -26415,23 +27668,23 @@ export type AnalyticsFinancialMargins = {
     /**
      * Prev Gross Margin Pct
      */
-    prev_gross_margin_pct?: number | string | null;
+    prev_gross_margin_pct?: string | null;
     /**
      * Prev Contribution Margin Pct
      */
-    prev_contribution_margin_pct?: number | string | null;
+    prev_contribution_margin_pct?: string | null;
     /**
      * Gross Margin Change Pp
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    gross_margin_change_pp?: number | string | null;
+    gross_margin_change_pp?: string | null;
     /**
      * Contribution Margin Change Pp
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    contribution_margin_change_pp?: number | string | null;
+    contribution_margin_change_pp?: string | null;
 };
 
 /**
@@ -26447,19 +27700,19 @@ export type AnalyticsMarginItem = {
     /**
      * Revenue
      */
-    revenue?: number | string | null;
+    revenue?: string | null;
     /**
      * Costs
      */
-    costs?: number | string | null;
+    costs?: string | null;
     /**
      * Gross Margin
      */
-    gross_margin?: number | string | null;
+    gross_margin?: string | null;
     /**
      * Gross Margin Percent
      */
-    gross_margin_percent?: number | string | null;
+    gross_margin_percent?: string | null;
 };
 
 /**
@@ -26475,27 +27728,27 @@ export type AnalyticsArCustomerItem = {
     /**
      * Current
      */
-    current?: number | string | null;
+    current?: string | null;
     /**
      * Days 30
      */
-    days_30?: number | string | null;
+    days_30?: string | null;
     /**
      * Days 60
      */
-    days_60?: number | string | null;
+    days_60?: string | null;
     /**
      * Days 61 90
      */
-    days_61_90?: number | string | null;
+    days_61_90?: string | null;
     /**
      * Days 90 Plus
      */
-    days_90_plus?: number | string | null;
+    days_90_plus?: string | null;
     /**
      * Total
      */
-    total?: number | string | null;
+    total?: string | null;
 };
 
 /**
@@ -26579,31 +27832,31 @@ export type AnalyticsFinancialAging = {
     /**
      * Ar Total
      */
-    ar_total?: number | string | null;
+    ar_total?: string | null;
     /**
      * Ar Current
      */
-    ar_current?: number | string | null;
+    ar_current?: string | null;
     /**
      * Ar 30 Days
      */
-    ar_30_days?: number | string | null;
+    ar_30_days?: string | null;
     /**
      * Ar 60 Days
      */
-    ar_60_days?: number | string | null;
+    ar_60_days?: string | null;
     /**
      * Ar 61 90 Days
      */
-    ar_61_90_days?: number | string | null;
+    ar_61_90_days?: string | null;
     /**
      * Ar 90 Plus Days
      */
-    ar_90_plus_days?: number | string | null;
+    ar_90_plus_days?: string | null;
     /**
      * Ar Risk Percent
      */
-    ar_risk_percent?: number | string | null;
+    ar_risk_percent?: string | null;
     /**
      * Ar By Customer
      */
@@ -26611,31 +27864,31 @@ export type AnalyticsFinancialAging = {
     /**
      * Ap Total
      */
-    ap_total?: number | string | null;
+    ap_total?: string | null;
     /**
      * Ap Current
      */
-    ap_current?: number | string | null;
+    ap_current?: string | null;
     /**
      * Ap 30 Days
      */
-    ap_30_days?: number | string | null;
+    ap_30_days?: string | null;
     /**
      * Ap 60 Days
      */
-    ap_60_days?: number | string | null;
+    ap_60_days?: string | null;
     /**
      * Ap 61 90 Days
      */
-    ap_61_90_days?: number | string | null;
+    ap_61_90_days?: string | null;
     /**
      * Ap 90 Plus Days
      */
-    ap_90_plus_days?: number | string | null;
+    ap_90_plus_days?: string | null;
     /**
      * Ap Overdue Percent
      */
-    ap_overdue_percent?: number | string | null;
+    ap_overdue_percent?: string | null;
     /**
      * Currency
      */
@@ -26902,7 +28155,7 @@ export type AnalyticsProjectRemainingItem = {
     /**
      * Progress Pct
      */
-    progress_pct: number | string;
+    progress_pct: string;
 };
 
 /**
@@ -26986,7 +28239,7 @@ export type AnalyticsDeliveryMilestones = {
     /**
      * Avg Utilization
      */
-    avg_utilization: number | string;
+    avg_utilization: string;
     /**
      * Horizon Days
      */
@@ -27043,7 +28296,7 @@ export type AnalyticsTeamWorkloadItem = {
     /**
      * Utilization Pct
      */
-    utilization_pct?: number | string | null;
+    utilization_pct?: string | null;
     /**
      * Status
      */
@@ -27370,19 +28623,19 @@ export type ResourcesKpis = {
     /**
      * Utilization Percent
      */
-    utilization_percent?: number | string | null;
+    utilization_percent?: string | null;
     /**
      * Utilization Target Low
      */
-    utilization_target_low: number | string;
+    utilization_target_low: string;
     /**
      * Utilization Target High
      */
-    utilization_target_high: number | string;
+    utilization_target_high: string;
     /**
      * Utilization Target Band
      */
-    utilization_target_band: number | string;
+    utilization_target_band: string;
     /**
      * Utilization Status
      */
@@ -27390,15 +28643,15 @@ export type ResourcesKpis = {
     /**
      * Total Capacity Hours
      */
-    total_capacity_hours: number | string;
+    total_capacity_hours: string;
     /**
      * Allocated Hours
      */
-    allocated_hours: number | string;
+    allocated_hours: string;
     /**
      * Available Hours
      */
-    available_hours: number | string;
+    available_hours: string;
     /**
      * Capacity Status
      */
@@ -27406,7 +28659,7 @@ export type ResourcesKpis = {
     /**
      * Weeks Of Capacity
      */
-    weeks_of_capacity?: number | string | null;
+    weeks_of_capacity?: string | null;
     /**
      * Total Resources
      */
@@ -27510,23 +28763,23 @@ export type AnalyticsResourcesUtilization = {
     /**
      * Overall Utilization Rate
      */
-    overall_utilization_rate?: number | string | null;
+    overall_utilization_rate?: string | null;
     /**
      * Total Booked Hours
      */
-    total_booked_hours: number | string;
+    total_booked_hours: string;
     /**
      * Total Available Hours
      */
-    total_available_hours: number | string;
+    total_available_hours: string;
     /**
      * Previous Utilization Rate
      */
-    previous_utilization_rate?: number | string | null;
+    previous_utilization_rate?: string | null;
     /**
      * Utilization Change Percent
      */
-    utilization_change_percent?: number | string | null;
+    utilization_change_percent?: string | null;
     /**
      * Utilization Trend
      */
@@ -27557,15 +28810,15 @@ export type AnalyticsUtilizationItem = {
     /**
      * Booked Hours
      */
-    booked_hours: number | string;
+    booked_hours: string;
     /**
      * Available Hours
      */
-    available_hours: number | string;
+    available_hours: string;
     /**
      * Utilization Rate
      */
-    utilization_rate?: number | string | null;
+    utilization_rate?: string | null;
 };
 
 /**
@@ -27581,15 +28834,15 @@ export type AnalyticsCapacityForecastItem = {
     /**
      * Demand Hours
      */
-    demand_hours: number | string;
+    demand_hours: string;
     /**
      * Capacity Hours
      */
-    capacity_hours: number | string;
+    capacity_hours: string;
     /**
      * Gap Hours
      */
-    gap_hours: number | string;
+    gap_hours: string;
 };
 
 /**
@@ -27609,15 +28862,15 @@ export type AnalyticsCapacityResourceItem = {
     /**
      * Total Hours
      */
-    total_hours: number | string;
+    total_hours: string;
     /**
      * Allocated Hours
      */
-    allocated_hours: number | string;
+    allocated_hours: string;
     /**
      * Available Hours
      */
-    available_hours: number | string;
+    available_hours: string;
 };
 
 /**
@@ -27693,15 +28946,15 @@ export type AnalyticsResourcesCapacity = {
     /**
      * Total Capacity Hours
      */
-    total_capacity_hours: number | string;
+    total_capacity_hours: string;
     /**
      * Allocated Hours
      */
-    allocated_hours: number | string;
+    allocated_hours: string;
     /**
      * Available Hours
      */
-    available_hours: number | string;
+    available_hours: string;
     /**
      * Capacity By Resource
      */
@@ -27725,11 +28978,11 @@ export type AnalyticsAllocationItem = {
     /**
      * Allocated Hours
      */
-    allocated_hours: number | string;
+    allocated_hours: string;
     /**
      * Percent Of Total
      */
-    percent_of_total: number | string;
+    percent_of_total: string;
 };
 
 /**
@@ -27809,7 +29062,7 @@ export type AnalyticsResourcesAllocation = {
     /**
      * Allocation Efficiency
      */
-    allocation_efficiency?: number | string | null;
+    allocation_efficiency?: string | null;
     /**
      * Overallocated Resources
      */
@@ -27931,15 +29184,15 @@ export type SupportKpis = {
     /**
      * Avg Resolution Hours
      */
-    avg_resolution_hours: number | string;
+    avg_resolution_hours: string;
     /**
      * Avg First Response Hours
      */
-    avg_first_response_hours: number | string;
+    avg_first_response_hours: string;
     /**
      * Success Rate
      */
-    success_rate: number | string;
+    success_rate: string;
     /**
      * Success Status
      */
@@ -28091,7 +29344,7 @@ export type AnalyticsTicketCategoryItem = {
     /**
      * Percent Of Total
      */
-    percent_of_total: number | string;
+    percent_of_total: string;
 };
 
 /**
@@ -28135,7 +29388,7 @@ export type AnalyticsResolutionBySeverityItem = {
     /**
      * Avg Resolution Hours
      */
-    avg_resolution_hours: number | string;
+    avg_resolution_hours: string;
 };
 
 /**
@@ -28155,7 +29408,7 @@ export type AnalyticsResolutionOutcomeItem = {
     /**
      * Percent Of Total
      */
-    percent_of_total: number | string;
+    percent_of_total: string;
 };
 
 /**
@@ -28253,7 +29506,7 @@ export type AnalyticsSupportSla = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    closed_change_pct?: number | string | null;
+    closed_change_pct?: string | null;
 };
 
 /**
@@ -28273,7 +29526,7 @@ export type AnalyticsIssueTypeItem = {
     /**
      * Percent Of Total
      */
-    percent_of_total: number | string;
+    percent_of_total: string;
 };
 
 /**
@@ -28375,13 +29628,13 @@ export type AnalyticsSupportTrends = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    created_change_pct?: number | string | null;
+    created_change_pct?: string | null;
     /**
      * Closed Change Pct
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    closed_change_pct?: number | string | null;
+    closed_change_pct?: string | null;
 };
 
 /**
@@ -28519,7 +29772,7 @@ export type FormsKpis = {
     /**
      * Review Rate
      */
-    review_rate: number | string;
+    review_rate: string;
     /**
      * Review Status
      */
@@ -28629,7 +29882,7 @@ export type AnalyticsFormsVolume = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    submissions_change_pct?: number | string | null;
+    submissions_change_pct?: string | null;
 };
 
 /**
@@ -28723,7 +29976,7 @@ export type AnalyticsFormsBreakdown = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    total_change_pct?: number | string | null;
+    total_change_pct?: string | null;
 };
 
 /**
@@ -28749,7 +30002,7 @@ export type AnalyticsFormsCountItem = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    change_pct?: number | string | null;
+    change_pct?: string | null;
 };
 
 /**
@@ -28853,7 +30106,7 @@ export type AnalyticsTopFormItem = {
     /**
      * Percent Of Total
      */
-    percent_of_total: number | string;
+    percent_of_total: string;
     /**
      * Prev Count
      */
@@ -28863,7 +30116,7 @@ export type AnalyticsTopFormItem = {
      *
      * A percentage, or "new" when the prior period had nothing to compare against.
      */
-    change_pct?: number | string | null;
+    change_pct?: string | null;
 };
 
 /**
@@ -28945,7 +30198,7 @@ export type TeamLoadSchema = {
     /**
      * Team Load Percentage
      */
-    team_load_percentage: number | string;
+    team_load_percentage: string;
 };
 
 /**
@@ -29027,7 +30280,7 @@ export type ResourceLoadSchema = {
     /**
      * Resource Load Percentage
      */
-    resource_load_percentage: number | string;
+    resource_load_percentage: string;
 };
 
 /**
@@ -29041,23 +30294,23 @@ export type BeliefEstimate = {
     /**
      * Rate
      */
-    rate?: number | string | null;
+    rate?: string | null;
     /**
      * Average
      */
-    average?: number | string | null;
+    average?: string | null;
     /**
      * Middle
      */
-    middle?: number | string | null;
+    middle?: string | null;
     /**
      * Low
      */
-    low?: number | string | null;
+    low?: string | null;
     /**
      * High
      */
-    high?: number | string | null;
+    high?: string | null;
     /**
      * Observed
      */
@@ -29123,7 +30376,7 @@ export type OutputBelief = {
     /**
      * Threshold
      */
-    threshold?: number | string | null;
+    threshold?: string | null;
     /**
      * Threshold Side
      */
@@ -29131,7 +30384,7 @@ export type OutputBelief = {
     /**
      * Guess
      */
-    guess?: number | string | null;
+    guess?: string | null;
     /**
      * Guess Weight
      */
@@ -29143,7 +30396,7 @@ export type OutputBelief = {
     /**
      * Bar
      */
-    bar?: number | string | null;
+    bar?: string | null;
     /**
      * Count From
      */
@@ -29165,7 +30418,7 @@ export type OutputBelief = {
     /**
      * Chance Above Bar
      */
-    chance_above_bar?: number | string | null;
+    chance_above_bar?: string | null;
     /**
      * Verdict
      */
@@ -29240,15 +30493,15 @@ export type BeliefOverTimePoint = {
     /**
      * Value
      */
-    value?: number | string | null;
+    value?: string | null;
     /**
      * Low
      */
-    low?: number | string | null;
+    low?: string | null;
     /**
      * High
      */
-    high?: number | string | null;
+    high?: string | null;
     /**
      * Observed
      */
@@ -29276,11 +30529,11 @@ export type OutputBeliefOverTime = {
     /**
      * Guess
      */
-    guess?: number | string | null;
+    guess?: string | null;
     /**
      * Bar
      */
-    bar?: number | string | null;
+    bar?: string | null;
     /**
      * Points
      */
@@ -29394,15 +30647,15 @@ export type ChainFinish = {
     /**
      * Rate
      */
-    rate?: number | string | null;
+    rate?: string | null;
     /**
      * Low
      */
-    low?: number | string | null;
+    low?: string | null;
     /**
      * High
      */
-    high?: number | string | null;
+    high?: string | null;
     /**
      * Waiting On
      */
@@ -37505,7 +38758,7 @@ export type AutomationActionsData = {
         /**
          * Event
          */
-        event?: string;
+        event?: string | null;
     };
     url: '/api/v1/{tenant_path}/automation_actions';
 };
@@ -38966,7 +40219,7 @@ export type DeleteWorkItemTemplateData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_work_item_template/{template_id}';
 };
@@ -40429,6 +41682,52 @@ export type ClaimLeadResponses = {
 
 export type ClaimLeadResponse = ClaimLeadResponses[keyof ClaimLeadResponses];
 
+export type ReleaseLeadData = {
+    body: ReleaseLead;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Lead Id
+         */
+        lead_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/release_lead/{lead_id}';
+};
+
+export type ReleaseLeadErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+    /**
+     * Not Found
+     */
+    404: ApiResponse;
+    /**
+     * Conflict
+     */
+    409: ApiResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: PydanticDetail;
+};
+
+export type ReleaseLeadError = ReleaseLeadErrors[keyof ReleaseLeadErrors];
+
+export type ReleaseLeadResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type ReleaseLeadResponse = ReleaseLeadResponses[keyof ReleaseLeadResponses];
+
 export type ImportLeadsPreviewData = {
     /**
      * MultiPartBodyParams
@@ -40442,6 +41741,12 @@ export type ImportLeadsPreviewData = {
          * Default Next Action
          */
         default_next_action?: 'today' | 'tomorrow' | 'plus_3d' | 'plus_7d' | 'plus_30d' | 'plus_90d' | 'triage_later';
+        /**
+         * Assign To Me
+         *
+         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them.
+         */
+        assign_to_me?: boolean | null;
         /**
          * Upload Token
          */
@@ -40496,6 +41801,12 @@ export type ImportLeadsData = {
          * Default Next Action
          */
         default_next_action?: 'today' | 'tomorrow' | 'plus_3d' | 'plus_7d' | 'plus_30d' | 'plus_90d' | 'triage_later';
+        /**
+         * Assign To Me
+         *
+         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them.
+         */
+        assign_to_me?: boolean | null;
         /**
          * Upload Token
          */
@@ -42476,11 +43787,11 @@ export type TenantSalesTargetsData = {
         /**
          * Member Id
          */
-        member_id?: string;
+        member_id?: string | null;
         /**
          * Period
          */
-        period?: string;
+        period?: string | null;
     };
     url: '/api/v1/{tenant_path}/sales_targets';
 };
@@ -45042,7 +46353,7 @@ export type DeleteProjectResponses = {
 export type DeleteProjectResponse = DeleteProjectResponses[keyof DeleteProjectResponses];
 
 export type MarkProjectDeliveredData = {
-    body?: MarkProjectDelivered;
+    body?: MarkProjectDelivered | null;
     path: {
         /**
          * Tenant Path
@@ -46077,7 +47388,7 @@ export type DeleteWorkItemData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_work_item/{work_item_id}';
 };
@@ -50163,7 +51474,7 @@ export type DeleteCostTypeData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_cost_type/{cost_type_id}';
 };
@@ -50504,7 +51815,7 @@ export type DeleteResourceData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_resource/{resource_id}';
 };
@@ -58114,7 +59425,7 @@ export type KpiQueueHealthData = {
         /**
          * Min Ticket Count
          */
-        min_ticket_count?: number;
+        min_ticket_count?: number | null;
         /**
          * Include Items
          */
@@ -58244,9 +59555,13 @@ export type KpiStaleProposalsData = {
     };
     query?: {
         /**
-         * Days Since Update Gte
+         * Stale Days
          */
-        days_since_update_gte?: number | null;
+        stale_days?: number | null;
+        /**
+         * Min Value
+         */
+        min_value?: string | null;
         /**
          * Include Items
          */
@@ -58274,9 +59589,9 @@ export type KpiExpiringProposalsData = {
     };
     query?: {
         /**
-         * Days Until Expiry Lte
+         * Expiring Days
          */
-        days_until_expiry_lte?: number | null;
+        expiring_days?: number | null;
         /**
          * Include Items
          */
@@ -58294,40 +59609,6 @@ export type KpiExpiringProposalsResponses = {
 
 export type KpiExpiringProposalsResponse = KpiExpiringProposalsResponses[keyof KpiExpiringProposalsResponses];
 
-export type KpiProposalsWithoutActivityData = {
-    body?: never;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-    };
-    query?: {
-        /**
-         * No Activity Days
-         */
-        no_activity_days?: number;
-        /**
-         * Min Value
-         */
-        min_value?: string | null;
-        /**
-         * Include Items
-         */
-        include_items?: boolean;
-    };
-    url: '/api/v1/{tenant_path}/kpi/proposals_without_activity';
-};
-
-export type KpiProposalsWithoutActivityResponses = {
-    /**
-     * OK
-     */
-    200: OutputKpiProposalsWithoutActivity;
-};
-
-export type KpiProposalsWithoutActivityResponse = KpiProposalsWithoutActivityResponses[keyof KpiProposalsWithoutActivityResponses];
-
 export type KpiWonWithoutProjectStartData = {
     body?: never;
     path: {
@@ -58338,9 +59619,9 @@ export type KpiWonWithoutProjectStartData = {
     };
     query?: {
         /**
-         * Days Since Won Gte
+         * Idle Days
          */
-        days_since_won_gte?: number;
+        idle_days?: number | null;
         /**
          * Include Items
          */
@@ -58370,7 +59651,7 @@ export type KpiBlockedDeliverablesData = {
         /**
          * Stuck Days Gte
          */
-        stuck_days_gte?: number;
+        stuck_days_gte?: number | null;
         /**
          * Project Id
          */
@@ -58438,11 +59719,11 @@ export type KpiProjectsAtRiskData = {
         /**
          * Days To Deadline Lte
          */
-        days_to_deadline_lte?: number;
+        days_to_deadline_lte?: number | null;
         /**
          * Max Completion Pct
          */
-        max_completion_pct?: number;
+        max_completion_pct?: number | null;
         /**
          * Include Items
          */
@@ -58548,7 +59829,7 @@ export type KpiProcessBottlenecksData = {
         /**
          * Threshold Count
          */
-        threshold_count?: number;
+        threshold_count?: number | null;
         /**
          * Include Items
          */
@@ -58578,7 +59859,7 @@ export type KpiTeamWorkloadData = {
         /**
          * Overloaded Threshold
          */
-        overloaded_threshold?: number;
+        overloaded_threshold?: number | null;
         /**
          * Include Items
          */
@@ -58636,9 +59917,9 @@ export type KpiRevenueAtRiskData = {
     };
     query?: {
         /**
-         * Days Until Expiry Lte
+         * Expiring Days
          */
-        days_until_expiry_lte?: number;
+        expiring_days?: number | null;
         /**
          * Include Items
          */
@@ -60011,7 +61292,7 @@ export type DeleteCustomerAssetData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_customer_asset/{asset_id}';
 };
@@ -60418,7 +61699,7 @@ export type DeleteLocationData = {
         /**
          * Reparent Id
          */
-        reparent_id?: string;
+        reparent_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/delete_location/{location_id}';
 };
@@ -65713,7 +66994,7 @@ export type AnalyticsSalesConversionData = {
         /**
          * Funnel Id
          */
-        funnel_id?: string;
+        funnel_id?: string | null;
     };
     url: '/api/v1/{tenant_path}/analytics/sales/conversion';
 };
@@ -65757,7 +67038,185 @@ export type AnalyticsSalesForecastResponses = {
 
 export type AnalyticsSalesForecastResponse = AnalyticsSalesForecastResponses[keyof AnalyticsSalesForecastResponses];
 
-export type AnalyticsSalesLeadsData = {
+export type MyLeadsData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/my_leads';
+};
+
+export type MyLeadsErrors = {
+    /**
+     * Not Found
+     */
+    404: ApiResponse;
+};
+
+export type MyLeadsError = MyLeadsErrors[keyof MyLeadsErrors];
+
+export type MyLeadsResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadPerson;
+};
+
+export type MyLeadsResponse = MyLeadsResponses[keyof MyLeadsResponses];
+
+export type LeadPersonData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Member Id
+         */
+        member_id: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/lead_person/{member_id}';
+};
+
+export type LeadPersonErrors = {
+    /**
+     * Not Found
+     */
+    404: ApiResponse;
+};
+
+export type LeadPersonError = LeadPersonErrors[keyof LeadPersonErrors];
+
+export type LeadPersonResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadPerson;
+};
+
+export type LeadPersonResponse = LeadPersonResponses[keyof LeadPersonResponses];
+
+export type AnalyticsLeadsKpisData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/analytics/leads/kpis';
+};
+
+export type AnalyticsLeadsKpisResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadsKpis;
+};
+
+export type AnalyticsLeadsKpisResponse = AnalyticsLeadsKpisResponses[keyof AnalyticsLeadsKpisResponses];
+
+export type AnalyticsLeadsDisciplineData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/analytics/leads/discipline';
+};
+
+export type AnalyticsLeadsDisciplineResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadsDiscipline;
+};
+
+export type AnalyticsLeadsDisciplineResponse = AnalyticsLeadsDisciplineResponses[keyof AnalyticsLeadsDisciplineResponses];
+
+export type AnalyticsLeadsEffortData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/analytics/leads/effort';
+};
+
+export type AnalyticsLeadsEffortResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadsEffort;
+};
+
+export type AnalyticsLeadsEffortResponse = AnalyticsLeadsEffortResponses[keyof AnalyticsLeadsEffortResponses];
+
+export type AnalyticsLeadsSpeedData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+    };
+    query?: {
+        /**
+         * Period
+         */
+        period?: 'YTD' | 'QTD' | 'MTD' | 'R12' | 'Q1' | 'Q2' | 'Q3' | 'Q4';
+    };
+    url: '/api/v1/{tenant_path}/analytics/leads/speed';
+};
+
+export type AnalyticsLeadsSpeedResponses = {
+    /**
+     * OK
+     */
+    200: AnalyticsLeadsSpeed;
+};
+
+export type AnalyticsLeadsSpeedResponse = AnalyticsLeadsSpeedResponses[keyof AnalyticsLeadsSpeedResponses];
+
+export type AnalyticsLeadsYieldData = {
     body?: never;
     path: {
         /**
@@ -65773,19 +67232,19 @@ export type AnalyticsSalesLeadsData = {
         /**
          * Split By
          */
-        split_by?: 'list' | 'source';
+        split_by?: 'list' | 'first_list' | 'source';
     };
-    url: '/api/v1/{tenant_path}/analytics/sales/leads';
+    url: '/api/v1/{tenant_path}/analytics/leads/yield';
 };
 
-export type AnalyticsSalesLeadsResponses = {
+export type AnalyticsLeadsYieldResponses = {
     /**
      * OK
      */
-    200: AnalyticsSalesLeads;
+    200: AnalyticsLeadsYield;
 };
 
-export type AnalyticsSalesLeadsResponse = AnalyticsSalesLeadsResponses[keyof AnalyticsSalesLeadsResponses];
+export type AnalyticsLeadsYieldResponse = AnalyticsLeadsYieldResponses[keyof AnalyticsLeadsYieldResponses];
 
 export type AnalyticsFinancialKpisData = {
     body?: never;
@@ -66651,11 +68110,11 @@ export type TenantChainData = {
         /**
          * Scope
          */
-        scope?: string;
+        scope?: string | null;
         /**
          * Period
          */
-        period?: string;
+        period?: string | null;
     };
     url: '/api/v1/{tenant_path}/chain/{pipeline}';
 };
