@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0
+
+1046 operations across 45 namespaces.
+
+### Changed
+
+- `importLeads` and `importLeadsPreview`: leads imported into a shared list (a list with no owner)
+  start with no owner and wait there to be claimed, even when `assign_to_me` is left out.
+- `assign_to_me: true` for a shared list is refused with a 422 on the `assign_to_me` field.
+  `importLeadsPreview` now answers 422 as well (`PydanticDetail`), so the refusal comes at the
+  preview.
+
 ## 0.11.0
 
 1046 operations across 45 namespaces.

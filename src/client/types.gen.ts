@@ -41732,7 +41732,7 @@ export type ImportLeadsPreviewData = {
         /**
          * Assign To Me
          *
-         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them.
+         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them, unless the list is shared: a shared list's leads never start with an owner, and true is refused for one.
          */
         assign_to_me?: boolean | null;
         /**
@@ -41759,6 +41759,10 @@ export type ImportLeadsPreviewErrors = {
      * Bad Request
      */
     400: ApiResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: PydanticDetail;
     /**
      * Too Many Requests
      */
@@ -41792,7 +41796,7 @@ export type ImportLeadsData = {
         /**
          * Assign To Me
          *
-         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them.
+         * Whether you own the imported leads. False leaves them with no owner, waiting to be claimed. Left out, you own them, unless the list is shared: a shared list's leads never start with an owner, and true is refused for one.
          */
         assign_to_me?: boolean | null;
         /**
