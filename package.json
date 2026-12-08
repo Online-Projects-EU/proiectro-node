@@ -1,6 +1,6 @@
 {
   "name": "proiectro",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Official TypeScript/JavaScript SDK for the Proiect.ro API",
   "author": {
     "name": "Proiect.ro",
@@ -56,6 +56,6 @@
     "project-management"
   ],
   "proiectro": {
-    "apiVersion": "3.6.0"
+    "apiVersion": "3.7.0"
   }
 }

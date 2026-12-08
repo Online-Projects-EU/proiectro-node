@@ -5650,7 +5650,7 @@ export type EditLead = {
     /**
      * Source
      */
-    source?: 'web_form' | 'inbound_call' | 'inbound_email' | 'organic_search' | 'paid_ads' | 'social_media' | 'linkedin' | 'email_campaign' | 'cold_email' | 'cold_call' | 'referral' | 'partner' | 'existing_customer' | 'event' | 'import' | 'other';
+    source?: 'web_form' | 'inbound_call' | 'inbound_email' | 'organic_search' | 'paid_ads' | 'social_media' | 'linkedin' | 'email_campaign' | 'cold_email' | 'cold_call' | 'referral' | 'partner' | 'existing_customer' | 'event' | 'import' | 'other' | null;
     /**
      * Source Note
      */
@@ -6583,6 +6583,10 @@ export type TenantProductLifecycleStage = {
      * Transitions
      */
     transitions?: Array<string> | null;
+    /**
+     * Transitions Display
+     */
+    transitions_display?: Array<string>;
 };
 
 /**
@@ -8656,19 +8660,19 @@ export type EditProposal = {
     /**
      * Pricing Adjustment Percent
      */
-    pricing_adjustment_percent?: number | string;
+    pricing_adjustment_percent?: number | string | null;
     /**
      * Pricing Adjustment Amount
      */
-    pricing_adjustment_amount?: number | string;
+    pricing_adjustment_amount?: number | string | null;
     /**
      * Target Margin Percent
      */
-    target_margin_percent?: number | string;
+    target_margin_percent?: number | string | null;
     /**
      * Minimum Margin Percent
      */
-    minimum_margin_percent?: number | string;
+    minimum_margin_percent?: number | string | null;
     /**
      * Proposal Valid Since
      */
@@ -9120,7 +9124,7 @@ export type EditProduct = {
     /**
      * Product Count
      */
-    product_count?: number;
+    product_count?: number | null;
     /**
      * Planned Start
      */
@@ -14766,22 +14770,6 @@ export type OutputCalendarTokens = {
 };
 
 /**
- * CreateCalendarToken
- *
- * Input schema for creating a calendar subscription token
- */
-export type CreateCalendarToken = {
-    /**
-     * Feed Type
-     */
-    feed_type: string;
-    /**
-     * Entity Id
-     */
-    entity_id: string;
-};
-
-/**
  * OutputHoliday
  *
  * Output schema for a single holiday
@@ -15526,7 +15514,7 @@ export type EditSupportRequestSeverity = {
     /**
      * Score
      */
-    score?: number;
+    score?: number | null;
 };
 
 /**
@@ -16932,7 +16920,7 @@ export type EditQueueRule = {
     /**
      * Priority
      */
-    priority?: number;
+    priority?: number | null;
     /**
      * Active
      */
@@ -17044,7 +17032,7 @@ export type EditProcess = {
     /**
      * Description
      */
-    description?: string;
+    description?: string | null;
     /**
      * Is Active
      */
@@ -17212,11 +17200,11 @@ export type EditProcessStage = {
     /**
      * Description
      */
-    description?: string;
+    description?: string | null;
     /**
      * Instructions
      */
-    instructions?: string;
+    instructions?: string | null;
     /**
      * Sequence No
      */
@@ -19763,7 +19751,7 @@ export type EditCustomerAsset = {
     /**
      * Status
      */
-    status?: string;
+    status?: string | null;
     /**
      * Installation Date
      */
@@ -20170,7 +20158,7 @@ export type EditNotificationPreferences = {
      */
     preferences?: {
         [key: string]: unknown;
-    };
+    } | null;
 };
 
 /**
@@ -31693,11 +31681,11 @@ export type EditCustomForm = {
     /**
      * Is Active
      */
-    is_active?: boolean;
+    is_active?: boolean | null;
     /**
      * Data Classification
      */
-    data_classification?: 'internal' | 'confidential' | 'personal_data';
+    data_classification?: 'internal' | 'confidential' | 'personal_data' | null;
     /**
      * Retention Days
      */
@@ -31987,19 +31975,19 @@ export type EditFormField = {
     /**
      * Sequence
      */
-    sequence?: number;
+    sequence?: number | null;
     /**
      * Required
      */
-    required?: boolean;
+    required?: boolean | null;
     /**
      * Is Summary Field
      */
-    is_summary_field?: boolean;
+    is_summary_field?: boolean | null;
     /**
      * Is Personal Data
      */
-    is_personal_data?: boolean;
+    is_personal_data?: boolean | null;
     /**
      * Placeholder
      */
@@ -52513,7 +52501,7 @@ export type ListCalendarTokensResponses = {
 export type ListCalendarTokensResponse = ListCalendarTokensResponses[keyof ListCalendarTokensResponses];
 
 export type CreateCalendarTokenData = {
-    body: CreateCalendarToken;
+    body?: never;
     path: {
         /**
          * Tenant Path
@@ -52541,6 +52529,176 @@ export type CreateCalendarTokenResponses = {
 };
 
 export type CreateCalendarTokenResponse = CreateCalendarTokenResponses[keyof CreateCalendarTokenResponses];
+
+export type CreateTeamCalendarTokenData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Team Member Id
+         */
+        team_member_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/calendar/team/{team_member_id}/token';
+};
+
+export type CreateTeamCalendarTokenErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+};
+
+export type CreateTeamCalendarTokenError = CreateTeamCalendarTokenErrors[keyof CreateTeamCalendarTokenErrors];
+
+export type CreateTeamCalendarTokenResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type CreateTeamCalendarTokenResponse = CreateTeamCalendarTokenResponses[keyof CreateTeamCalendarTokenResponses];
+
+export type CreateResourceCalendarTokenData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Resource Id
+         */
+        resource_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/calendar/resource/{resource_id}/token';
+};
+
+export type CreateResourceCalendarTokenErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+};
+
+export type CreateResourceCalendarTokenError = CreateResourceCalendarTokenErrors[keyof CreateResourceCalendarTokenErrors];
+
+export type CreateResourceCalendarTokenResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type CreateResourceCalendarTokenResponse = CreateResourceCalendarTokenResponses[keyof CreateResourceCalendarTokenResponses];
+
+export type CreateProposalCalendarTokenData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/calendar/proposal/{project_id}/token';
+};
+
+export type CreateProposalCalendarTokenErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+};
+
+export type CreateProposalCalendarTokenError = CreateProposalCalendarTokenErrors[keyof CreateProposalCalendarTokenErrors];
+
+export type CreateProposalCalendarTokenResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type CreateProposalCalendarTokenResponse = CreateProposalCalendarTokenResponses[keyof CreateProposalCalendarTokenResponses];
+
+export type CreateProjectCalendarTokenData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/calendar/project/{project_id}/token';
+};
+
+export type CreateProjectCalendarTokenErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+};
+
+export type CreateProjectCalendarTokenError = CreateProjectCalendarTokenErrors[keyof CreateProjectCalendarTokenErrors];
+
+export type CreateProjectCalendarTokenResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type CreateProjectCalendarTokenResponse = CreateProjectCalendarTokenResponses[keyof CreateProjectCalendarTokenResponses];
+
+export type CreateOrgCalendarTokenData = {
+    body?: never;
+    path: {
+        /**
+         * Tenant Path
+         */
+        tenant_path: string;
+        /**
+         * Org Id
+         */
+        org_id: string;
+    };
+    query?: never;
+    url: '/api/v1/{tenant_path}/calendar/org/{org_id}/token';
+};
+
+export type CreateOrgCalendarTokenErrors = {
+    /**
+     * Bad Request
+     */
+    400: ApiResponse;
+};
+
+export type CreateOrgCalendarTokenError = CreateOrgCalendarTokenErrors[keyof CreateOrgCalendarTokenErrors];
+
+export type CreateOrgCalendarTokenResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponse;
+};
+
+export type CreateOrgCalendarTokenResponse = CreateOrgCalendarTokenResponses[keyof CreateOrgCalendarTokenResponses];
 
 export type RevokeCalendarTokenData = {
     body?: never;
@@ -55486,174 +55644,6 @@ export type ReopenExternalSupportRequestResponses = {
 
 export type ReopenExternalSupportRequestResponse = ReopenExternalSupportRequestResponses[keyof ReopenExternalSupportRequestResponses];
 
-export type RejectSolutionExternalSupportRequestData = {
-    body?: never;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-        /**
-         * Support Request Id
-         */
-        support_request_id: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/reject_solution_external_support_request/{support_request_id}';
-};
-
-export type RejectSolutionExternalSupportRequestErrors = {
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-    /**
-     * Conflict
-     */
-    409: ApiResponse;
-    /**
-     * Internal Server Error
-     */
-    500: ApiResponse;
-};
-
-export type RejectSolutionExternalSupportRequestError = RejectSolutionExternalSupportRequestErrors[keyof RejectSolutionExternalSupportRequestErrors];
-
-export type RejectSolutionExternalSupportRequestResponses = {
-    /**
-     * OK
-     */
-    200: ApiResponse;
-};
-
-export type RejectSolutionExternalSupportRequestResponse = RejectSolutionExternalSupportRequestResponses[keyof RejectSolutionExternalSupportRequestResponses];
-
-export type AcceptSolutionExternalSupportRequestData = {
-    body?: never;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-        /**
-         * Support Request Id
-         */
-        support_request_id: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/accept_solution_external_support_request/{support_request_id}';
-};
-
-export type AcceptSolutionExternalSupportRequestErrors = {
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-    /**
-     * Conflict
-     */
-    409: ApiResponse;
-    /**
-     * Internal Server Error
-     */
-    500: ApiResponse;
-};
-
-export type AcceptSolutionExternalSupportRequestError = AcceptSolutionExternalSupportRequestErrors[keyof AcceptSolutionExternalSupportRequestErrors];
-
-export type AcceptSolutionExternalSupportRequestResponses = {
-    /**
-     * OK
-     */
-    200: ApiResponse;
-};
-
-export type AcceptSolutionExternalSupportRequestResponse = AcceptSolutionExternalSupportRequestResponses[keyof AcceptSolutionExternalSupportRequestResponses];
-
-export type CloseExternalSupportRequestNoLongerRequiredData = {
-    body?: never;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-        /**
-         * Support Request Id
-         */
-        support_request_id: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/close_external_support_request_no_longer_required/{support_request_id}';
-};
-
-export type CloseExternalSupportRequestNoLongerRequiredErrors = {
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-    /**
-     * Conflict
-     */
-    409: ApiResponse;
-    /**
-     * Internal Server Error
-     */
-    500: ApiResponse;
-};
-
-export type CloseExternalSupportRequestNoLongerRequiredError = CloseExternalSupportRequestNoLongerRequiredErrors[keyof CloseExternalSupportRequestNoLongerRequiredErrors];
-
-export type CloseExternalSupportRequestNoLongerRequiredResponses = {
-    /**
-     * OK
-     */
-    200: ApiResponse;
-};
-
-export type CloseExternalSupportRequestNoLongerRequiredResponse = CloseExternalSupportRequestNoLongerRequiredResponses[keyof CloseExternalSupportRequestNoLongerRequiredResponses];
-
-export type EditOwnExternalSupportRequestData = {
-    body: EditExternalSupportRequest;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-        /**
-         * Support Request Id
-         */
-        support_request_id: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/edit_own_external_support_request/{support_request_id}';
-};
-
-export type EditOwnExternalSupportRequestErrors = {
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-    /**
-     * Conflict
-     */
-    409: ApiResponse;
-    /**
-     * Internal Server Error
-     */
-    500: ApiResponse;
-};
-
-export type EditOwnExternalSupportRequestError = EditOwnExternalSupportRequestErrors[keyof EditOwnExternalSupportRequestErrors];
-
-export type EditOwnExternalSupportRequestResponses = {
-    /**
-     * OK
-     */
-    200: ApiResponse;
-};
-
-export type EditOwnExternalSupportRequestResponse = EditOwnExternalSupportRequestResponses[keyof EditOwnExternalSupportRequestResponses];
-
 export type TransferExternalSupportRequestQueueData = {
     body: TransferSupportRequestQueue;
     path: {
@@ -55741,52 +55731,6 @@ export type AddExternalSupportRequestCommentResponses = {
 };
 
 export type AddExternalSupportRequestCommentResponse = AddExternalSupportRequestCommentResponses[keyof AddExternalSupportRequestCommentResponses];
-
-export type AddOwnExternalSupportRequestCommentData = {
-    body: AddExternalSupportRequestComment;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/add_own_external_support_request_comment';
-};
-
-export type AddOwnExternalSupportRequestCommentErrors = {
-    /**
-     * Forbidden
-     */
-    403: ApiResponse;
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-    /**
-     * Conflict
-     */
-    409: ApiResponse;
-    /**
-     * Unprocessable Entity
-     */
-    422: PydanticDetail;
-    /**
-     * Internal Server Error
-     */
-    500: ApiResponse;
-};
-
-export type AddOwnExternalSupportRequestCommentError = AddOwnExternalSupportRequestCommentErrors[keyof AddOwnExternalSupportRequestCommentErrors];
-
-export type AddOwnExternalSupportRequestCommentResponses = {
-    /**
-     * OK
-     */
-    200: ApiResponse;
-};
-
-export type AddOwnExternalSupportRequestCommentResponse = AddOwnExternalSupportRequestCommentResponses[keyof AddOwnExternalSupportRequestCommentResponses];
 
 export type EditExternalSupportRequestCommentData = {
     body: EditExternalSupportRequestComment;
@@ -56394,40 +56338,6 @@ export type ExternalSupportRequestTimelineResponses = {
 };
 
 export type ExternalSupportRequestTimelineResponse = ExternalSupportRequestTimelineResponses[keyof ExternalSupportRequestTimelineResponses];
-
-export type ExternalSupportRequestTimelineOwnData = {
-    body?: never;
-    path: {
-        /**
-         * Tenant Path
-         */
-        tenant_path: string;
-        /**
-         * Support Request Id
-         */
-        support_request_id: string;
-    };
-    query?: never;
-    url: '/api/v1/{tenant_path}/external_support_request_timeline_own/{support_request_id}';
-};
-
-export type ExternalSupportRequestTimelineOwnErrors = {
-    /**
-     * Not Found
-     */
-    404: ApiResponse;
-};
-
-export type ExternalSupportRequestTimelineOwnError = ExternalSupportRequestTimelineOwnErrors[keyof ExternalSupportRequestTimelineOwnErrors];
-
-export type ExternalSupportRequestTimelineOwnResponses = {
-    /**
-     * OK
-     */
-    200: OutputExternalSupportRequestTimeline;
-};
-
-export type ExternalSupportRequestTimelineOwnResponse = ExternalSupportRequestTimelineOwnResponses[keyof ExternalSupportRequestTimelineOwnResponses];
 
 export type AddInternalSupportRequestCommentData = {
     body: AddInternalSupportRequestComment;

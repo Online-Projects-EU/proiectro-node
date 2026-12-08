@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.11.0
+
+1046 operations across 45 namespaces.
+
+### Added
+
+- Calendar subscription links for more than your own calendar: `create_team_calendar_token`,
+  `create_resource_calendar_token`, `create_project_calendar_token`, `create_proposal_calendar_token`
+  and `create_org_calendar_token`.
+- Product lifecycle stages carry `transitions_display`, the names of the stages each one can move to.
+
+### Changed
+
+- `create_calendar_token` takes no body: it creates the link to your own calendar.
+- Edit operations no longer fill in a default for a field you leave out; the stored value is kept.
+  This covers proposals (pricing strategy, adjustments and margins), customer assets (`status`),
+  leads, lead lists, custom forms and their fields, processes and their stages, products, bookings
+  (`hours_per_day`), work item costs and expenses (`units`), queue rules, notification preferences and
+  the support request types, severities, statuses and queues.
+- The schedule's `early_start`, `early_finish`, `late_start` and `late_finish` are typed as date-times.
+
+### Removed
+
+- `accept_solution_external_support_request`, `reject_solution_external_support_request`,
+  `edit_own_external_support_request`, `add_own_external_support_request_comment`,
+  `close_external_support_request_no_longer_required` and `external_support_request_timeline_own`.
+
 ## 0.10.0
 
 1047 operations across 45 namespaces.
