@@ -391,10 +391,10 @@ export const tenantOrgContacts = <ThrowOnError extends boolean = false>(options:
 /**
  * Invite To Team
  *
- * Invite new team members to join your workspace with role-based permissions. Sends email
- * invitations to both existing users and new email addresses. Supports viral growth by
- * allowing non-users to accept before creating accounts. Duplicate invitations are
- * prevented automatically. Consider team capacity and licensing before inviting.
+ * Invite someone to your workspace by email, whether they have an account or not. The mail's
+ * link opens the invitation, and they join with the workspace's default role. An address already
+ * invited or already a member is refused, as is an invitation past the plan's member limit. An
+ * invitation not answered within 30 days expires.
  */
 export const inviteToTeam = <ThrowOnError extends boolean = false>(options: Options<InviteToTeamData, ThrowOnError>) => (options.client ?? client).post<InviteToTeamResponses, InviteToTeamErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {
@@ -413,10 +413,9 @@ export const inviteToTeam = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * Revoke Invitation
  *
- * Cancel pending invitations when plans change or errors occur. Prevents access before
- * acceptance and removes from pending lists. Cannot revoke already accepted invitations -
- * use team removal instead. Useful for correcting mistaken invitations or changing
- * team composition plans.
+ * Withdraw a pending invitation, for example one sent to the wrong address. It leaves the
+ * pending list and its link then says it was withdrawn. Someone who already joined stays a
+ * member: remove them from the team instead.
  */
 export const revokeInvitation = <ThrowOnError extends boolean = false>(options: Options<RevokeInvitationData, ThrowOnError>) => (options.client ?? client).patch<RevokeInvitationResponses, RevokeInvitationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {
@@ -431,10 +430,8 @@ export const revokeInvitation = <ThrowOnError extends boolean = false>(options: 
 /**
  * Decline Invitation
  *
- * Allow recipients to decline workspace invitations with optional blocking. Users can
- * prevent future invitations from specific workspaces to avoid spam. Declined status
- * is visible to workspace administrators for follow-up. Respects user autonomy in
- * workspace participation decisions.
+ * Decline an invitation sent to one of your confirmed addresses. It leaves your pending
+ * invitations and its link then says it was answered. The workspace can invite you again.
  */
 export const declineInvitation = <ThrowOnError extends boolean = false>(options: Options<DeclineInvitationData, ThrowOnError>) => (options.client ?? client).patch<DeclineInvitationResponses, DeclineInvitationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {
@@ -449,10 +446,9 @@ export const declineInvitation = <ThrowOnError extends boolean = false>(options:
 /**
  * Accept Invitation
  *
- * Process invitation acceptance to grant workspace access immediately. Creates team
- * membership with assigned roles and permissions. For new users, acceptance is
- * remembered and applied upon account creation. Triggers onboarding workflows and
- * notification to workspace administrators.
+ * Accept an invitation sent to one of your confirmed addresses: join the workspace with its
+ * default role, or take over your contact in a customer's portal. Answers with where to go next.
+ * The inviter and whoever may give roles in the workspace are notified.
  */
 export const acceptInvitation = <ThrowOnError extends boolean = false>(options: Options<AcceptInvitationData, ThrowOnError>) => (options.client ?? client).patch<AcceptInvitationResponses, AcceptInvitationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {
@@ -625,10 +621,9 @@ export const inviteContact = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Revoke Customerportal Invitation
  *
- * Cancel pending customer portal invitations before acceptance. Prevents unintended
- * access and removes from pending invitation lists. Cannot revoke after acceptance -
- * use contact deletion to remove portal access. Useful for correcting mistakes or
- * policy changes.
+ * Withdraw a pending customer portal invitation, for example one sent to the wrong address.
+ * It leaves the pending list and its link then says it was withdrawn. A contact who already
+ * has portal access keeps it: revoke their portal access instead.
  */
 export const revokeCustomerportalInvitation = <ThrowOnError extends boolean = false>(options: Options<RevokeCustomerportalInvitationData, ThrowOnError>) => (options.client ?? client).delete<RevokeCustomerportalInvitationResponses, RevokeCustomerportalInvitationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {
@@ -643,10 +638,8 @@ export const revokeCustomerportalInvitation = <ThrowOnError extends boolean = fa
 /**
  * Resend Customerportal Invitation
  *
- * Resend customer portal invitations when emails are lost or expired. Generates new
- * invitation email with fresh authentication link. Useful for onboarding follow-ups
- * or technical issues. Previous invitation remains valid until accepted or revoked.
- * Track invitation history for engagement metrics.
+ * Send a customer portal invitation's mail again, with the same link, for example when the
+ * first one was lost. The invitation is then valid for another 30 days.
  */
 export const resendCustomerportalInvitation = <ThrowOnError extends boolean = false>(options: Options<ResendCustomerportalInvitationData, ThrowOnError>) => (options.client ?? client).post<ResendCustomerportalInvitationResponses, ResendCustomerportalInvitationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, {

@@ -4872,7 +4872,8 @@ export type OutputLeadListList = {
 /**
  * OutputLeadListSummary
  *
- * Compact representation used in the Lists tab.
+ * Compact representation used in the Lists tab. `updated_at` is what editing the list asks for; the
+ * Unclaimed group, which is not a list, has none.
  */
 export type OutputLeadListSummary = {
     /**
@@ -4887,6 +4888,14 @@ export type OutputLeadListSummary = {
      * Description
      */
     description?: string;
+    /**
+     * Instructions
+     */
+    instructions?: string;
+    /**
+     * Updated At
+     */
+    updated_at?: string | null;
     /**
      * Owner Id
      */
@@ -34883,6 +34892,14 @@ export type AcceptInvitationErrors = {
      * Conflict
      */
     409: ApiResponse;
+    /**
+     * Too Many Requests
+     */
+    429: ApiResponse;
+    /**
+     * Internal Server Error
+     */
+    500: ApiResponse;
 };
 
 export type AcceptInvitationError = AcceptInvitationErrors[keyof AcceptInvitationErrors];

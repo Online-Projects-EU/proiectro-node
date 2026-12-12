@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.13.0
+
+1046 operations across 45 namespaces.
+
+### Added
+
+- `tenantLeadLists`: each list carries `instructions` and `updated_at`. `updated_at` is the value
+  `editLeadList` asks for, so you can edit a list without reading it first. The unclaimed group is
+  not a list and has no `updated_at`.
+
+### Changed
+
+- `acceptInvitation` types its 429 and 500 answers (`ApiResponse`), next to 404 and 409.
+- The descriptions of `inviteToTeam`, `acceptInvitation`, `declineInvitation`, `revokeInvitation`,
+  `resendCustomerportalInvitation` and `revokeCustomerportalInvitation` say what each one does: an
+  invitation not answered within 30 days expires, an address already invited or already a member is
+  refused, and sending a customer portal invitation again keeps its link and gives it another 30
+  days.
+
 ## 0.12.0
 
 1046 operations across 45 namespaces.
